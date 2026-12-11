@@ -94,6 +94,9 @@ scrOptionsMenuCreateElements(
 L = LF("VideoOptions")
 scrOptionsMenuCategoryBegin(OptionCategory.Video)
 
+scrOptionsMenuCreateElement({type:"switch",name:L("NTTEBloodEffects","BLOOD EFFECTS"),
+    key:"visual_ntte_blood",value:save_get_option("visual","ntte_blood",false)});
+
 scrOptionsMenuCreateElement({type:"switch",name:scrNTTEUpdateText("DETAILS+","DETAILS+ 细节增强"),key:"visual_detailsplus",value:save_get_option("visual","detailsplus",true)});
 
 scrOptionsMenuCreateElements(
@@ -541,6 +544,9 @@ scrOptionsMenuCreateElements(
 		}
 	},
 	
+
+    {type:"switch",name:L("NTTEOptimizedMovement","OPTIMIZED MOVEMENT"),
+        key:"controls_ntte_optimized_movement",value:save_get_option("controls","ntte_optimized_movement",true)},
 	/// @loc:token [ControlOptions] AimAssist "AIM ASSIST"
 	{ type: "switch", name: L("AimAssist", "AIM ASSIST"),               key: "controls_assist",       mobile_only: true },
 	/// @loc:token [ControlOptions] AutoAim "FULL AUTOAIM"

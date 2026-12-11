@@ -187,6 +187,7 @@ function scrPowers() {
 					UberCont.ctot_uniq[race] ++
 				}
 				
+				if (UberCont.opt_ntte_blood && scrNTTEBloodWeapon(wep)) scrNTTEBloodAbility(id);
 				scrRobotEat(wep)
 				
 				if (curse) {
@@ -444,6 +445,7 @@ scrFRWeaponPickupAdopt(id,other.ntte_state);
 					image_speed = (0.4) * timescale
 				}
 				
+				if (UberCont.opt_ntte_blood) scrNTTEBloodGamble(id);
 				skeletongamble ++
 				
 				var _type = scr_weapon_get_type(wep),

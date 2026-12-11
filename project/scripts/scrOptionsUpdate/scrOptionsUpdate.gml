@@ -23,6 +23,7 @@ function scrOptionsUpdate() {
 		opt_keyboard = save_get_option("options", "keyboard", desktop)
         opt_assist = save_get_option("controls", "assist", mobile)
         opt_aimbot = save_get_option("controls", "aimbot", false)
+        opt_ntte_optimized_movement = save_get_option("controls", "ntte_optimized_movement", true)
         opt_stickregions = save_get_option("controls", "stickregions", false)
         opt_hiddensticks = save_get_option("controls", "hiddensticks", false)
         opt_pausebutton = save_get_option("options", "pausebutton", mobile)
@@ -50,6 +51,7 @@ function scrOptionsUpdate() {
         scrDPOptionsChanged();
         opt_simplify = save_get_option("visual", "simplify", false)
         opt_prtcls = save_get_option("visual", "particles", true)
+        opt_ntte_blood = save_get_option("visual", "ntte_blood", false)
         opt_bloom = save_get_option("visual", "bloom", true)
         opt_showtimer = save_get_option("visual", "timer", false)
         opt_showarea = save_get_option("visual", "area", false)

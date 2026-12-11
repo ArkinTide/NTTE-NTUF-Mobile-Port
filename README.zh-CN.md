@@ -2,13 +2,13 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-NTTE 与 **Uncharted Frontier（NTUF）1.0.3.3** 的 Android／iOS 移植源码，保留 Undergrowth、Details+ 和简体中文。当前版本 **2.1.8**，内部构建 **113**。
+NTTE 与 **Uncharted Frontier（NTUF）1.0.3.3** 的 Android／iOS 移植源码，保留 Undergrowth、Details+ 和简体中文。当前版本 **2.1.9**，内部构建 **114**。
 
-从 [MEGA 下载文件夹](https://mega.nz/folder/PfIDSaSZ#ZcRokP34or9J0JofsIgrEA) 获取 APK／IPA，并核对 `SHA256SUMS-NTTE-NTUF-2.1.8.txt`。GitHub 分发文本源码及版本说明；iOS 包需要自行重新签名。见 [2.1.8 说明](docs/RELEASE-2.1.8.md)。
+从 [MEGA 下载文件夹](https://mega.nz/folder/PfIDSaSZ#ZcRokP34or9J0JofsIgrEA) 获取 APK／IPA，并核对 `SHA256SUMS-NTTE-NTUF-2.1.9.txt`。GitHub 分发文本源码及版本说明；iOS 包需要自行重新签名。见 [2.1.9 说明](docs/RELEASE-2.1.9.md)。
 
 ## 本次修复
 
-修复巢穴井盖崩溃、Y.V. 豪宅敌人的火箭攻击，以及读取存档后机器人复活时缺失的 YES／NO 选项。减少清关判定扫描的实例数量。
+控制设置可在优化移动与原版触屏移动间切换。可在视频设置中启用血迹特效。
 
 ## 源码与构建
 

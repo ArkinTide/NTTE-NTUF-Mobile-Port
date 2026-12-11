@@ -1,18 +1,18 @@
 {
-  "source_candidate": "2.1.8",
-  "version": "2.1.8",
-  "internal": 113,
+  "source_candidate": "2.1.9",
+  "version": "2.1.9",
+  "internal": 114,
   "date": "2026-12-11",
-  "base_commit": "cfa30391fe30d3d95411aa694cedac229aa95f14",
-  "source_manifest_sha256": "258dbe94065143d0c87cc226670f8e861d18f86f03ac629547251d5485238f22",
-  "native_acceptance_sha256": "cf852c86ac74a6b889ac124fe0e93b33492680bfc210bf37f8fe194d2e2c01f1",
-  "mobile_delivery_sha256": "3f7cb32761079156c2d903e1da8fde834d7d34dba0ecb133a919720fa3baec7c",
+  "base_commit": "63a3862c7a997c94ea34d6af5eb8d10e167e837f",
+  "source_manifest_sha256": "530739e1e316e81293e58b02bac16d2d605d98ff62f378fad7e226a3078a41a4",
+  "native_acceptance_sha256": "11b77aac2291b04980abf21db6c19879d81154e4464495112122a64831f15383",
+  "mobile_delivery_sha256": "9614bc3fe1c7d931c428cb24c1c243fcef3d195ad7955f76db75fb79d3ce3d89",
   "development_regression": {
-    "path": "docs/validation/2.1.8-development-regression.json",
-    "sha256": "726d1ad0f2abe3a3282dd73411794f9f6e440de303aaee7620eee6c7de85fe7d"
+    "path": "docs/validation/2.1.9-development-regression.json",
+    "sha256": "c484e5a4ba2588bbbf32505360e61d488276722690f888d96979b81d0762e0ca"
   },
-  "vm_sha256": "77c0bd1d6fec9d58da885a3a177f8ec234813e952ed6422f712bb8c164adb267",
-  "input_sha256": "1008b1f4bf3142e803469aac777975ad12680b65adeb3e2194aede029baffb1d",
+  "vm_sha256": "f57fd0d209fd09e9a5cdb278fa44ce60885902e42273bd0cfd267064122866f0",
+  "input_sha256": "7fdd88a3bc9848d7b8530ccd5b05b48e74195a302dec0bdaa0a8726d07b5d0a7",
   "selected_windows_cases": [
     "CrownNaturalMenuTests",
     "CrownLoadoutNativeTests",
@@ -23,9 +23,12 @@
     "CrimeCrownTransitionTests",
     "FrontierMenus214Tests",
     "FrontierBluescreenUI218ResumeYes30Tests",
-    "FrontierBluescreenUI218ResumeNo60Tests"
+    "FrontierBluescreenUI218ResumeNo60Tests",
+    "NTTEOptions219Tests",
+    "FrontierMovement214Tests",
+    "PlayerRateMotionTests"
   ],
-  "windows_cases": 10,
+  "windows_cases": 13,
   "rates": [
     30,
     60
@@ -36,25 +39,25 @@
   ],
   "installers": {
     "android": {
-      "name": "NuclearThrone.NTTE-NTUF-Android-2.1.8.apk",
-      "bytes": 305960922,
-      "sha256": "104ceca2c37cb1a22bcfd12d4e4a485805c43f6af8fa947be190b2f267c299ea"
+      "name": "NuclearThrone.NTTE-NTUF-Android-2.1.9.apk",
+      "bytes": 305987264,
+      "sha256": "b5a36c337197a2cc870a04e810a4c4bbf81170a30ef94325eb3952fc2ba8a3db"
     },
     "ios": {
-      "name": "NuclearThrone.NTTE-NTUF-iOS-2.1.8.ipa",
-      "bytes": 213169348,
-      "sha256": "289ce7530ee643b316763a7c7a988660a66e1c68f88f4cf47bcd6c28ead9cb78"
+      "name": "NuclearThrone.NTTE-NTUF-iOS-2.1.9.ipa",
+      "bytes": 213200816,
+      "sha256": "ee2fd7bed0c523a7b95ec4f8c37bc91fdb07952b76e5a4cdec3ff611d940b950"
     }
   },
-  "android_version_code": 3000113,
-  "ios_bundle_version": "113",
+  "android_version_code": 3000114,
+  "ios_bundle_version": "114",
   "game_build_save_protocol": 3004,
   "runtime_versions": {
-    "GAME_VERSION": "2.1.8",
-    "NTTE_RELEASE_VERSION": "2.1.8",
-    "NTTE_RELEASE_TAG": "2.1.8",
-    "compiler_ios": "2.1.8",
-    "compiler_android": "2.1.8"
+    "GAME_VERSION": "2.1.9",
+    "NTTE_RELEASE_VERSION": "2.1.9",
+    "NTTE_RELEASE_TAG": "2.1.9",
+    "compiler_ios": "2.1.9",
+    "compiler_android": "2.1.9"
   },
   "mobile_device_tested_this_round": false,
   "native_xcode_compilation_performed": false,

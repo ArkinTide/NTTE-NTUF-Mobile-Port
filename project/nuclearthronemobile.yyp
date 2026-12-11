@@ -2557,6 +2557,48 @@
   "resources": [
     {
       "id": {
+        "name": "NTTEBloodEffects",
+        "path": "objects/NTTEBloodEffects/NTTEBloodEffects.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scrNTTEBlood",
+        "path": "scripts/scrNTTEBlood/scrNTTEBlood.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scrNTTEOptions219Tests",
+        "path": "scripts/scrNTTEOptions219Tests/scrNTTEOptions219Tests.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sprNTTEBloodGore",
+        "path": "sprites/sprNTTEBloodGore/sprNTTEBloodGore.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sprNTTEBloodSplat",
+        "path": "sprites/sprNTTEBloodSplat/sprNTTEBloodSplat.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sprNTTEBloodStreak",
+        "path": "sprites/sprNTTEBloodStreak/sprNTTEBloodStreak.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sprNTTEBloodDamage",
+        "path": "sprites/sprNTTEBloodDamage/sprNTTEBloodDamage.yy"
+      }
+    },
+    {
+      "id": {
         "name": "scrNTTEFullTrenchIOSTargetSafetyTests",
         "path": "scripts/scrNTTEFullTrenchIOSTargetSafetyTests/scrNTTEFullTrenchIOSTargetSafetyTests.yy"
       }

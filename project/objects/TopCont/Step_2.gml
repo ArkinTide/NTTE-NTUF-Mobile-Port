@@ -1,3 +1,6 @@
+if (UberCont.opt_ntte_blood && !instance_exists(NTTEBloodEffects) && scrNTTEBloodAllowed())
+    scrNTTEBloodCanvas();
+
 if darkness {
 	if surface_exists(dark) {
 		var _w = surface_get_width(dark),

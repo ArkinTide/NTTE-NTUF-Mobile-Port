@@ -213,6 +213,7 @@ if(scrNTTEFullSmokeAsyncCase("FrontierBloodlust205Tests")) {scrFRIntegrationTest
         if(scrNTTEFullSmokeAsyncCase("FrontierPerformance214Tests")) {scrFRIntegrationTestStart("performance214");return;}
         if(scrNTTEFullSmokeAsyncCase("FrontierMelee214Tests")) {scrFRIntegrationTestStart("melee214");return;}
         if(scrNTTEFullSmokeAsyncCase("FrontierMenus214Tests")) {scrFRIntegrationTestStart("menus214");return;}
+        if(scrNTTEFullSmokeCase("NTTEOptions219Tests")) scrNTTEOptions219Tests();
         if(scrNTTEFullSmokeAsyncCase("FrontierMovement214Tests")) {scrFRIntegrationTestStart("movement214");return;}
         // FRONTIER214 END NATIVE ENTRY
         // FRONTIER213 NATIVE ENTRY

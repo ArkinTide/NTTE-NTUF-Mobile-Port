@@ -32,6 +32,7 @@ if corpse {
         speed += (max(0, -other.hp / 5)) * timescale
         sprite_index = other.spr_dead
         image_xscale = other.right
+        if (UberCont.opt_ntte_blood && other.hp <= 0) scrNTTEBloodTrackCorpse(id, other.id);
 
         if instance_exists(Player) {
             if scr_skill_get(mut_impact_wrists) speed += (8) * timescale

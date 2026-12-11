@@ -69,7 +69,7 @@ function scrSave() {
 				"cheats_framerate_ingame",
 				"options_framerate",
 				"visual_particles", "visual_ntte_autoframerate", "visual_ntte_reticlecolor",
-                "visual_detailsplus",
+                "visual_detailsplus", "visual_ntte_blood", "controls_ntte_optimized_movement",
 			]
 			
 			for(var _race_id = 0; _race_id < array_length(cpref_list); _race_id ++)

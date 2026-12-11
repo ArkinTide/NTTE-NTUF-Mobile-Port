@@ -166,6 +166,7 @@ snd_stop(sndChickenHeadlessLoop)
 if race != Race.BigDog {
     with instance_create(x, y, CorpseActive) {
         size = 1
+        if (UberCont.opt_ntte_blood) scrNTTEBloodTrackCorpse(id, other.id);
 
         mask_index = other.mask_index
         motion_add(other.direction, other.speed)

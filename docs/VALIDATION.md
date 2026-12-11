@@ -1,5 +1,9 @@
 # 验证记录
 
+## 2.1.9 · build 114
+
+Windows VM 验证了两种触屏移动模式、两个设置的默认和保存状态、实际命中产生血迹，以及特效上限和关卡清理。Android 和 iOS 安装包通过结构和版本核验。尚未进行手机真机测试。
+
 [简体中文](VALIDATION.md) | [English](VALIDATION.en.md) | [返回首页](../README.md)
 
 ## 2.1.8 / build 113

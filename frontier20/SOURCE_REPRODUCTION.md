@@ -1,5 +1,9 @@
 # Frontier source reproduction
 
+## Current 2.1.9 / build 114 source
+
+Use this release's root `project/` and Android overlay. For a full local build with the separately obtained `blood.mod.gml` and Pillow, run `python frontier20/tools/blood_sprites.py /path/to/blood.mod.gml /path/to/project` after restoring the other game and mod assets. The Android versionCode is 3000114, iOS build is 114, and the save protocol remains 3004.
+
 ## Current 2.1.8 / build 113 source
 
 Use the accepted root `project/` and Android `platforms/android/` overlay from the

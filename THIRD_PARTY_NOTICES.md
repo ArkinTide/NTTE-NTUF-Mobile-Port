@@ -24,3 +24,7 @@ No new blanket license is asserted for original-game or third-party art, audio, 
 All precompiled extension libraries are excluded from Git; retained extension source and license notices do not include those binaries. Resource declarations remain for integration with separately obtained assets.
 
 - Uncharted Frontier 1.0.3.3 (NTUF): wigglercola and its contributors; original project: [Uncharted Frontier](https://wigglercola.itch.io/uncharted-frontier). Original authors retain their artwork, audio and other third-party rights. Original text-source credits and dependency notices are retained under `frontier20/`; embedded images require separately obtained author inputs.
+
+### Blood Effects
+
+The optional Blood Effects port is based on `blood.mod.gml`, originally by Yokin, with ideas and performance work by YAL and later revisions by Blaac. Its image strips are supplied separately and are imported into a private build using `frontier20/tools/blood_sprites.py`.

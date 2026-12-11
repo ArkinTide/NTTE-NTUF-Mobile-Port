@@ -165,6 +165,24 @@ function scrFRMovement214Tests() {
             scrFRMovement214Sample(_stick,184,164,true,false,false,true,_dt);
             assert(_stick.index==-1 && KeyCont.moving[_slot]==0,"Console retained an active touch move pointer");
             global.console_active=false;_checks++;
+
+            var _optimized=UberCont.opt_ntte_optimized_movement;
+            try {
+                UberCont.opt_ntte_optimized_movement=false;
+                _stick.index=-1;
+                _stick.current_move_direction_time=0;
+                scrFRMovement214Sample(_stick,161.5,164,true,true,false,true,_dt);
+                assert(_stick.index==0 && abs(KeyCont.moving[_slot]-1.5/36)<0.000001,
+                    "Original movement did not keep full-range linear displacement");
+                for(var _legacy=0;_legacy<35;++_legacy)
+                    scrFRMovement214Sample(_stick,161.5,164,true,false,false,true,_dt);
+                assert(KeyCont.moving[_slot]==1,"Original movement did not restore the held-direction speed ramp");
+                scrFRMovement214Sample(_stick,161.5,164,false,false,true,true,_dt);
+                assert(_stick.index==-1,"Original movement did not release the captured touch");
+                _checks+=3;
+            } finally {
+                UberCont.opt_ntte_optimized_movement=_optimized;
+            }
         }
         assert(abs(_held_samples[0][0]-_held_samples[1][0])<0.000001
             && abs(_held_samples[0][1]-_held_samples[1][1])<0.000001,

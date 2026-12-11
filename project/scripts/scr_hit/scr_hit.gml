@@ -3,6 +3,15 @@
 /// @param amount
 /// @param {Enum.HitId|Array} hitid=HitId.None
 function scr_hit(_instance, _amount, _hitid = HitId.None, _ntte_raw = false, _ntte_direction = undefined, _ntte_force = 0) {
+    if (!UberCont.opt_ntte_blood)
+        return scrHitBeforeBlood219(_instance, _amount, _hitid, _ntte_raw, _ntte_direction, _ntte_force);
+    var _blood = scrNTTEBloodBeforeHit(_instance, _amount);
+    var _result = scrHitBeforeBlood219(_instance, _amount, _hitid, _ntte_raw, _ntte_direction, _ntte_force);
+    scrNTTEBloodAfterHit(_blood, _instance, _result, _ntte_direction, _ntte_force, _amount);
+    return _result;
+}
+
+function scrHitBeforeBlood219(_instance, _amount, _hitid, _ntte_raw, _ntte_direction, _ntte_force) {
     // BEGIN FRONTIER CUSTOM HURT
     if(scrFRActorHasHurt(_instance)) {
         var _fr_direction=(_ntte_raw==1)?0:(is_undefined(_ntte_direction)?scrNTTEFullValue(id,"direction",0):_ntte_direction);
@@ -128,6 +137,15 @@ function scr_hit_self(_amount, _hitid = HitId.None) {
 /// @param knockback_amount=0
 /// @param knockback_direction=direction
 function scr_projectile_hit(_instance, _amount, _kb_amount = 0, _kb_direction = undefined, _ntte_native_direct = false, _ntte_hitid = undefined) {
+    if (!UberCont.opt_ntte_blood)
+        return scrProjectileHitBeforeBlood219(_instance, _amount, _kb_amount, _kb_direction, _ntte_native_direct, _ntte_hitid);
+    var _blood = scrNTTEBloodBeforeHit(_instance, _amount);
+    var _result = scrProjectileHitBeforeBlood219(_instance, _amount, _kb_amount, _kb_direction, _ntte_native_direct, _ntte_hitid);
+    scrNTTEBloodAfterHit(_blood, _instance, _result, _kb_direction, _kb_amount, _amount);
+    return _result;
+}
+
+function scrProjectileHitBeforeBlood219(_instance, _amount, _kb_amount, _kb_direction, _ntte_native_direct, _ntte_hitid) {
     // BEGIN FRONTIER CUSTOM PROJECTILE HURT
     if(_amount>0 && scrFRActorHasHurt(_instance)) {
         var _fr_direction=is_undefined(_kb_direction)?scrNTTEFullValue(id,"direction",0):_kb_direction;
@@ -194,7 +212,7 @@ function scr_projectile_hit(_instance, _amount, _kb_amount = 0, _kb_direction = 
     // fields from that source or changing its identity/creator attribution.
     var _cause=_ntte_hitid;
     if(is_undefined(_cause) && (_amount>0 || _ntte_native_direct)) _cause=scrNTTEFullValue(id,"hitid",HitId.None);
-	if (_amount > 0 || _ntte_native_direct) && scr_hit(_instance, _amount, _cause, _ntte_native_direct ? 2:false, is_undefined(_kb_direction)?scrNTTEFullValue(id,"direction",0):_kb_direction, _kb_amount) {
+	if (_amount > 0 || _ntte_native_direct) && scrHitBeforeBlood219(_instance, _amount, _cause, _ntte_native_direct ? 2:false, is_undefined(_kb_direction)?scrNTTEFullValue(id,"direction",0):_kb_direction, _kb_amount) {
 		if _kb_amount != 0 {
 			if is_undefined(_kb_direction) {
 				_kb_direction = direction

@@ -1,5 +1,9 @@
 # Validation notes
 
+## 2.1.9 · build 114
+
+The Windows VM exercised both touch movement modes, both settings' defaults and saved values, the hit effects, effect limits, and room cleanup. Android and iOS packages passed structural and version checks. No phones were tested.
+
 [简体中文](VALIDATION.md) | [English](VALIDATION.en.md) | [Home](../README.en.md)
 
 ## 2.1.8 / build 113

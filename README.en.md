@@ -2,13 +2,13 @@
 
 [Simplified Chinese](README.md) | [English](README.en.md)
 
-Android/iOS source for NTTE with **Uncharted Frontier (NTUF) 1.0.3.3**, Undergrowth, Details+ and Simplified Chinese support. Current version **2.1.8**, internal build **113**.
+Android/iOS source for NTTE with **Uncharted Frontier (NTUF) 1.0.3.3**, Undergrowth, Details+ and Simplified Chinese support. Current version **2.1.9**, internal build **114**.
 
-Get APK/IPA packages from the [existing MEGA folder](https://mega.nz/folder/PfIDSaSZ#ZcRokP34or9J0JofsIgrEA) and verify `SHA256SUMS-NTTE-NTUF-2.1.8.txt`. GitHub distributes text source and notes. iOS requires re-signing. See the [2.1.8 notes](docs/RELEASE-2.1.8.md).
+Get APK/IPA packages from the [existing MEGA folder](https://mega.nz/folder/PfIDSaSZ#ZcRokP34or9J0JofsIgrEA) and verify `SHA256SUMS-NTTE-NTUF-2.1.9.txt`. GitHub distributes text source and notes. iOS requires re-signing. See the [2.1.9 notes](docs/RELEASE-2.1.9.md).
 
 ## What changed
 
-Fixes a Lair manhole crash, rocket attacks in Y.V.'s Mansion, and missing Robot reboot choices after loading a saved run. Reduces the number of candidates inspected during room-clear checks.
+Controls now offer a choice of optimized or original touch movement. Blood Effects are available in Video settings.
 
 ## Source and building
 
