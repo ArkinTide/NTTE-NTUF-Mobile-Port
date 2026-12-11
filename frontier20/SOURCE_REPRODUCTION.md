@@ -1,6 +1,14 @@
 # Frontier source reproduction
 
-## Current 2.1.7 / build 112 source
+## Current 2.1.8 / build 113 source
+
+Use the accepted root `project/` and Android `platforms/android/` overlay from the
+`2.1.8` tag. Android versionCode is 3000113, iOS build is 113, and the save
+protocol remains 3004. The four changes target the Lair manhole, Jock's rocket
+attack, Robot's reboot choices after continuing a save, and room-clear checks.
+See the [release notes](../docs/RELEASE-2.1.8.md) and [validation](../docs/VALIDATION.en.md).
+
+## 2.1.7 / build 112 source
 
 Use the accepted root `project/` and Android `platforms/android/` overlay for this version.
 The Android versionCode is 3000112, iOS build is 112, and the save protocol remains 3004.

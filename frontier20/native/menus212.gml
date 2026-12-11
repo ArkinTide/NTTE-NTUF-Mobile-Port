@@ -26,19 +26,34 @@ function scrFRBluescreen212Align() {
     }
 }
 
+function scrFRBluescreenChoiceGui218(_layout,_yes) {
+    return {x:_layout.gx+(_yes?-87:-16)*_layout.sx,y:_layout.gy+51*_layout.sy};
+}
+
 function scrFRBluescreen212ButtonStep() {
-    if(!instance_exists(creator) || done || creator.drawConnect) return;
-    with(creator) scrFRBluescreen212Align();
-    // Explicit scaled offsets keep the visible GUI artwork and raw touch
-    // rectangle equal on short viewports. The generic libButton path uses
-    // the unscaled source sprite offsets.
-    var _left=x-sprite_get_xoffset(sprite_index)*image_xscale,
-        _top=y-sprite_get_yoffset(sprite_index)*image_yscale,
-        _width=sprite_get_width(sprite_index)*image_xscale,
-        _height=sprite_get_height(sprite_index)*image_yscale;
-    clickIndex=fr_dependencies_libMenu_mod_gml_menubutton_check(_left,_top,_width,_height,0);
-    hoverIndex=fr_dependencies_libMenu_mod_gml_menubutton_check(_left,_top,_width,_height,2);
-    holdIndex=fr_dependencies_libMenu_mod_gml_menubutton_check(_left,_top,_width,_height,1);
+    if(!visible || !instance_exists(creator) || done || creator.drawConnect) return;
+    var _layout=scrFRBluescreen212Layout(),_touch=scrFRMenuTouchOwns(),
+        _choice=scrFRBluescreenChoiceGui218(_layout,yesButton),
+        _x=_choice.x,_y=_choice.y,_sx=_layout.sx,_sy=_layout.sy;
+    if(!_touch) {
+        with(creator) scrFRBluescreen212Align();
+        _x=x;_y=y;_sx=image_xscale;_sy=image_yscale;
+    }
+    // Draw and touch share a GUI anchor. Only the existing desktop button
+    // path needs world coordinates when a checkpoint rebuilds the camera.
+    var _left=_x-sprite_get_xoffset(sprite_index)*_sx,
+        _top=_y-sprite_get_yoffset(sprite_index)*_sy,
+        _width=sprite_get_width(sprite_index)*_sx,
+        _height=sprite_get_height(sprite_index)*_sy;
+    if(_touch) {
+        clickIndex=scrFRMenuTouchCheck(_left,_top,_width,_height,0,0,undefined,true);
+        hoverIndex=scrFRMenuTouchCheck(_left,_top,_width,_height,2,0,undefined,true);
+        holdIndex=scrFRMenuTouchCheck(_left,_top,_width,_height,1,0,undefined,true);
+    } else {
+        clickIndex=fr_dependencies_libMenu_mod_gml_menubutton_check(_left,_top,_width,_height,0);
+        hoverIndex=fr_dependencies_libMenu_mod_gml_menubutton_check(_left,_top,_width,_height,2);
+        holdIndex=fr_dependencies_libMenu_mod_gml_menubutton_check(_left,_top,_width,_height,1);
+    }
     if(clickIndex!=-1) scrFRScriptCall(clickScr,clickIndex,scrFRSelf(self));
     if(instance_exists(id) && hoverIndex!=-1) scrFRScriptCall(hoverScr,hoverIndex,scrFRSelf(self));
 }
@@ -78,9 +93,8 @@ function scrFRBluescreen212DrawGui() {
             var _owner=id,_buttons=scrFRMatching(FRCustomObject,"fr_bluescreenbutton",true);
             for(var _bi=0;_bi<array_length(_buttons);++_bi) with(_buttons[_bi]) {
                 if(creator!=_owner || done || !visible || _owner.drawConnect) continue;
-                var _dx=(x-view_xview)*gui_w/max(1,view_width),
-                    _dy=(y-view_yview)*gui_h/max(1,view_height);
-                draw_sprite_ext(sprite_index,image_index,_dx,_dy,_sx,_sy,0,c_white,1);
+                var _choice=scrFRBluescreenChoiceGui218(_layout,yesButton);
+                draw_sprite_ext(sprite_index,image_index,_choice.x,_choice.y,_sx,_sy,0,c_white,1);
                 fr_blue212_gui_draws=(self[$ "fr_blue212_gui_draws"]??0)+1;
                 if(os_type==os_windows && scrNTTEFullSmokeEnabled() && instance_exists(FRIntegrationTest))
                     scrFRBluescreenUITestsObserve("draw");

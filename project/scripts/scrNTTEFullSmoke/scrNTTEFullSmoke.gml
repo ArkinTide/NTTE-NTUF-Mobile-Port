@@ -151,6 +151,8 @@ if(scrNTTEFullSmokeAsyncCase("FrontierDronePerformance204Tests")) {scrFRIntegrat
 if(scrNTTEFullSmokeAsyncCase("FrontierBiomeClearance204MapTests")) {scrFRIntegrationTestStart("biome-clearance204-maps");return;}
 // END FRONTIER BIOME CLEARANCE204 MAP ENTRY
 // BEGIN FRONTIER BLUESCREEN UI204 ENTRY
+if(scrNTTEFullSmokeAsyncCase("FrontierBluescreenUI218ResumeYes30Tests")) {scrFRIntegrationTestStart("bluescreen-ui204-resume-yes30");return;}
+if(scrNTTEFullSmokeAsyncCase("FrontierBluescreenUI218ResumeNo60Tests")) {scrFRIntegrationTestStart("bluescreen-ui204-resume-no60");return;}
 if(scrNTTEFullSmokeAsyncCase("FrontierBluescreenUI204Yes30Tests")) {scrFRIntegrationTestStart("bluescreen-ui204-yes30");return;}
 if(scrNTTEFullSmokeAsyncCase("FrontierBluescreenUI204Yes60Tests")) {scrFRIntegrationTestStart("bluescreen-ui204-yes60");return;}
 if(scrNTTEFullSmokeAsyncCase("FrontierBluescreenUI204No30Tests")) {scrFRIntegrationTestStart("bluescreen-ui204-no30");return;}

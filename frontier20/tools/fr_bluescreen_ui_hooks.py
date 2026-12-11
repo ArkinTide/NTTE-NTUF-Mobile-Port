@@ -42,7 +42,8 @@ def apply(project):
           '        if(++fr_test_ticks<45) return;\n'
           '        var _rate=string_pos("60",fr_test_case)>0?60:30;\n'
           '        var _entry=string_pos("disabled",fr_test_case)>0?"disabled":\n'
-          '            (string_pos("visited",fr_test_case)>0?"visited":"eligible");\n'
+          '            (string_pos("visited",fr_test_case)>0?"visited":\n'
+          '            (string_pos("resume",fr_test_case)>0?"resume":"eligible"));\n'
           '        scrFRBluescreenUITestsStart(id,_rate,string_pos("yes",fr_test_case)>0,_entry);\n'
           '    }\n'
           '    if(scrFRBluescreenUITestsStep(id)) {\n'
@@ -52,7 +53,9 @@ def apply(project):
           '    }\n'
           '    return;\n'
           '}', anchor='function scrFRIntegrationTestStep() {')
-    rows = [('FrontierBluescreenUI204Yes30Tests', 'yes30'),
+    rows = [('FrontierBluescreenUI218ResumeYes30Tests', 'resume-yes30'),
+            ('FrontierBluescreenUI218ResumeNo60Tests', 'resume-no60'),
+            ('FrontierBluescreenUI204Yes30Tests', 'yes30'),
             ('FrontierBluescreenUI204Yes60Tests', 'yes60'),
             ('FrontierBluescreenUI204No30Tests', 'no30'),
             ('FrontierBluescreenUI204No60Tests', 'no60'),

@@ -76,6 +76,9 @@ function scrFRBluescreen214EnsureChoices() {
         _buttons=scrFRMatching(FRCustomObject,"fr_bluescreenbutton",true);
     for(var _i=0;_i<array_length(_buttons);++_i) with(_buttons[_i]) {
         if(creator!=_owner || done) continue;
+        // A live admission owns its choices until one is committed. Keep
+        // an existing but hidden child available after the room changes.
+        visible=true;
         if(yesButton) _yes=true;else _no=true;
     }
     var _vars=global.fr_module_vars[$ "area:cyberspace"];

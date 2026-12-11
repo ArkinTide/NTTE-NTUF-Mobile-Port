@@ -11,6 +11,7 @@ function scrFRBluescreenUITestsNativeBootstrap() {
     // this fixture's genuine YES callback/Portal may the normal room restart
     // initialize its destination. Keep the global smoke/save isolation flag.
     var _s=scrFRBluescreenUITestsState();
+    if(is_struct(_s) && _s.phase==-3 && file_exists(savegame_file)) return true;
     return is_struct(_s) && _s.accept && (_s.phase==5 || _s.phase==12)
         && is_real(_s[$ "clicked_at"]??undefined) && _s.input_stage==3;
 }
@@ -206,7 +207,7 @@ function scrFRBluescreenUITestsStart(_driver,_rate=30,_accept=true,_entry_mode="
     UberCont.opt_keyboard=false;UberCont.opt_gamepad=false;KeyCont.touch[_p.index]=true;
     global.fr_touch_input=undefined;
     _driver.fr_bluescreen_ui={rate:_rate,accept:_accept,entry_mode:_entry_mode,
-        eligible:_entry_mode=="eligible",slot:_p.index,phase:-2,host:0,
+        eligible:_entry_mode=="eligible" || _entry_mode=="resume",slot:_p.index,phase:-2,host:0,
         ticks:0,draws:0,drawn_host:-1,draw_counts:{},connection_draws:0,denial_draws:0,controller:noone,button:noone,
         input_stage:0,input_frames:[],observations:[],snapshots:[],player:_p,
         start_frame:current_frame,entry_area:GameCont.area,entry_subarea:GameCont.subarea};
@@ -230,6 +231,16 @@ function scrFRBluescreenUITestsStep(_driver) {
     if(_s.eligible && _s.accept && _s.phase>=5 && _s.phase<=7)
         scrFRBluescreenUITestsCheck(_s,!instance_exists(GameOver),
             "Accepted Robot admission retained native GameOver during its real Cyberspace handoff/gameplay");
+    if(_s.phase==-3) {
+        if(instance_exists(_driver.fr_event_room_marker)) return false;
+        if(!instance_exists(GameCont)) instance_create(0,0,Vlambeer);
+        scrFRBluescreenUITestsCheck(_s,instance_exists(GameCont) && UberCont.continued_run
+            && GameCont.id!=_s.saved_game && GameCont.is_level_continuation
+            && instance_exists(Player) && Player.id!=_s.saved_player && Player.race==Race.Robot,
+            "Native Vlambeer did not restore a new Robot from the fixture checkpoint");
+        _s.loaded=true;_s.phase=-1;_s.warm_ticks=0;
+        scrFRBluescreenUITestsSnapshot(_s,"native-Robot-checkpoint-restored");return false;
+    }
     if(_s.phase==-2) {
         if(instance_exists(_driver.fr_event_room_marker)) return false;
         scrFREventTestsGenerate(_driver);_s.phase=-1;_s.warm_ticks=0;return false;
@@ -245,9 +256,26 @@ function scrFRBluescreenUITestsStep(_driver) {
         scrFRBluescreenUITestsCheck(_s,array_length(_managers)==1,
             "Actual asynchronous generation did not create its ordinary source Wibbly PlayerManager");
         _s.player=scrFRPlayerFind(_s.slot);_s.manager=real(_managers[0]);
-        scrFRPlayerSetRace(_s.slot,"robot");scrFRPlayerSetSkin(_s.slot,0);
-        GameCont.fr_visitedCyberspace=_s.entry_mode=="visited";
+        if(!(_s[$ "loaded"]??false)) {
+            scrFRPlayerSetRace(_s.slot,"robot");scrFRPlayerSetSkin(_s.slot,0);
+            GameCont.fr_visitedCyberspace=_s.entry_mode=="visited";
+        }
         GameCont.win=false;GameCont.is_level_ended=false;
+        if(_s.entry_mode=="resume" && !(_s[$ "loaded"]??false)) {
+            assert(game_directory==working_directory+"smoke-save/"
+                && savegame_file==working_directory+"smoke-save/savegame.dat",
+                "Robot Continue fixture must use an isolated save directory");
+            directory_create(working_directory+"smoke-save");
+            scrSavegameSave();
+            scrFRBluescreenUITestsCheck(_s,file_exists(savegame_file),"Robot checkpoint writer did not produce a file");
+            _s.saved_game=GameCont.id;_s.saved_player=Player.id;_s.phase=-3;
+            scrFRBluescreenUITestsSnapshot(_s,"native-Robot-checkpoint-written");
+            scrFRSessionPrepare();
+            instance_destroy(Player,false);instance_destroy(GameCont,false);
+            instance_destroy(Vlambeer,false);
+            _driver.fr_event_room_marker=instance_create(0,0,FRMarker);
+            room_restart();return false;
+        }
         global.__debug_immortality=false;UberCont.opt_practice=false;
         UberCont.opt_keyboard=false;UberCont.opt_gamepad=false;KeyCont.touch[_s.slot]=true;
         _s.phase=0;_s.ticks=0;scrFRBluescreenUITestsSnapshot(_s,"authentic-level-start");return false;

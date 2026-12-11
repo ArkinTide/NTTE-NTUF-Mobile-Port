@@ -2,6 +2,18 @@
 
 [简体中文](VALIDATION.md) | [English](VALIDATION.en.md) | [Home](../README.en.md)
 
+## 2.1.8 / build 113
+
+A focused GameMaker Windows VM fixture reproduced the original manhole Create
+failure. The fix passed the normal floor layout, a missing center tile, and a
+floor creation rejected because of overlap. Jock's rocket fixture exercised
+range, line of sight, and nearby melee at 30 and 60 FPS. The room-clear fixture
+compared both implementations and changed allegiance, van reservations, and
+pending police spawns within the same frame. The usual check visited one of 360
+candidates in the crowded fixture, down from 360.
+
+Windows VM regression tests exercised YES at 30 FPS and NO at 60 FPS after loading a Robot checkpoint. The full Windows VM passed 10 selected regression cases. This round did not include physical Android or iOS device testing. See the [2.1.8 release notes](RELEASE-2.1.8.md).
+
 ## 2.1.7 / build 112
 
 Seven selected Windows VM cases passed. See the [2.1.7 release notes](RELEASE-2.1.7.md).

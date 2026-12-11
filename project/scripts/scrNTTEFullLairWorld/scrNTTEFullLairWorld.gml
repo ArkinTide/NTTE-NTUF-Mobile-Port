@@ -73,16 +73,19 @@ function scrNTTEFullBigManholeCreate() {
     sprite_index=scrNTTERefSprite("BigManhole"); image_speed=0; image_index=0; depth=8
     ntte_full_phase=0; ntte_full_timers=[-1,-1]; ntte_full_released=false
     mask_index=scrNTTERefSprite("BigManholeOpen"); ntte_full_light=noone
-    var _count=0,_cx=0,_cy=0,_floors=[]
-    // Original floor_fill(x,y,2) uses a centered 2 x 2 normal-floor footprint.
-    var _left=floor((x-32)/32)*32,_top=floor((y-32)/32)*32
+    // The Lair boss room is centered at a corner of its own 32px floor grid.
+    var _left=x-32,_top=y-32,_floor_sprite=scrNTTERefSprite("BigManholeFloor")
     for(var _iy=0;_iy<2;++_iy) for(var _ix=0;_ix<2;++_ix) {
         var _fx=_left+32*_ix,_fy=_top+32*_iy,_f=collision_point(_fx+16,_fy+16,Floor,false,false)
-        if (!instance_exists(_f)) _f=instance_create(_fx,_fy,Floor)
-        _f.styleb=false; _f.sprite_index=scrNTTERefSprite("BigManholeFloor"); _f.image_index=_count
-        _cx+=(_f.bbox_left+(_f.bbox_right-1)+1)/2; _cy+=(_f.bbox_top+(_f.bbox_bottom-1)+1)/2; ++_count
+        if (!instance_exists(_f)) {
+            _f=instance_create(_fx,_fy,Floor)
+            // Floor.Create can reject a partial overlap missed by the center sample.
+            if (!instance_exists(_f)) continue;
+        }
+        if (_f.object_index!=Floor || _f.x!=_fx || _f.y!=_fy) continue;
+        _f.styleb=false; _f.sprite_index=_floor_sprite; _f.image_index=_iy*2+_ix
     }
-    if (_count>0) { x=_cx/_count; y=_cy/_count; xstart=x; ystart=y }
+    xstart=x; ystart=y
     ntte_full_light=scrNTTEFullLairLight(x,y-48,true)
     var _prevent=instance_create(0,0,NTTEFullPortalPrevent); _prevent.creator=id
 }

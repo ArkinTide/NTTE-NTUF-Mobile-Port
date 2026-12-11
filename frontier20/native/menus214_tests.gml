@@ -63,8 +63,10 @@ function scrFRMenus214Tests() {
             _choices=scrFRMenus214OwnedChoices(_controller);
             assert(array_length(_choices)==2 && instance_exists(_kept),
                 "Robot214 did not recover a missing child while preserving the other choice");
+            _kept.visible=false;
             for(var _repeat=0;_repeat<4;++_repeat) with(_controller) scrFRBluescreen214EnsureChoices();
             assert(array_length(scrFRMenus214OwnedChoices(_controller))==2,"Robot214 duplicated live choices");
+            assert(_kept.visible,"Robot218 left the recovered live choice hidden");
             surface_set_target(_surface);_target=true;camera_apply(_camera);
             matrix_set(matrix_world,matrix_build_identity());shader_reset();gpu_set_blendmode(bm_normal);
             draw_clear_alpha(c_black,1);

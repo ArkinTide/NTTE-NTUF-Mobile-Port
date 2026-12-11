@@ -7,7 +7,8 @@ scrTarget()
 
 if instance_exists(target) {
     if collision_line(x, y, target.x, target.y, Wall, 0, 0) < 0 {
-        if point_distance(target.x, target.y, x, y) > 96 {
+        // Allow rockets in the mansion's short corridors, outside melee range.
+        if point_distance(target.x, target.y, x, y) > 64 {
             gunangle = mcr_target_direction
             if random(8 - ammo) < 1 and ammo > 0 {
                 ammo -= 1

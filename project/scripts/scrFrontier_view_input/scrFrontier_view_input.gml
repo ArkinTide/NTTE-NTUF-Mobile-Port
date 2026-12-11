@@ -213,7 +213,7 @@ function scrFRTouchPoll() {
 function scrFRMenuTouchOwns() {
     return scrFREnabled() && KeyCont.touch[global.index];
 }
-function scrFRMenuTouchCheck(_x,_y,_width,_height,_mode=0,_view=0,_index=undefined) {
+function scrFRMenuTouchCheck(_x,_y,_width,_height,_mode=0,_view=0,_index=undefined,_gui=false) {
     if(!is_undefined(_index) && _index!=global.index) return -1;
     var _state=scrFRTouchInputState().pointer;
     if(_state.frame!=current_frame) scrFRTouchPoll();
@@ -224,8 +224,11 @@ function scrFRMenuTouchCheck(_x,_y,_width,_height,_mode=0,_view=0,_index=undefin
     for(var _i=0;_i<5;++_i) {
         var _sample=_mode==0?_state.output[_i]:_state.samples[_i];
         if(is_undefined(_sample) || (_mode!=0 && !_sample.held)) continue;
-        var _px=scrFRMouseGuiToWorld(0,_sample.x),_py=scrFRMouseGuiToWorld(1,_sample.y);
-        if(_view==1) {_px-=view_xview;_py-=view_yview;}
+        var _px=_sample.x,_py=_sample.y;
+        if(!_gui) {
+            _px=scrFRMouseGuiToWorld(0,_px);_py=scrFRMouseGuiToWorld(1,_py);
+            if(_view==1) {_px-=view_xview;_py-=view_yview;}
+        }
         if(point_in_rectangle(_px,_py,_x,_y,_x+_width,_y+_height)) return global.index;
     }
     return -1;

@@ -302,7 +302,8 @@ if(string_pos("bluescreen-ui204-",fr_test_case)==1) {
         if(++fr_test_ticks<45) return;
         var _rate=string_pos("60",fr_test_case)>0?60:30;
         var _entry=string_pos("disabled",fr_test_case)>0?"disabled":
-            (string_pos("visited",fr_test_case)>0?"visited":"eligible");
+            (string_pos("visited",fr_test_case)>0?"visited":
+            (string_pos("resume",fr_test_case)>0?"resume":"eligible"));
         scrFRBluescreenUITestsStart(id,_rate,string_pos("yes",fr_test_case)>0,_entry);
     }
     if(scrFRBluescreenUITestsStep(id)) {

@@ -2,6 +2,11 @@
 
 [简体中文](UPDATING.md) | [English](UPDATING.en.md) | [Home](../README.en.md)
 
+## 2.1.8 / build 113
+
+Android versionCode is 3000113 and iOS build is 113. The save protocol
+remains 3004. See the [2.1.8 release notes](RELEASE-2.1.8.md).
+
 ## 2.1.7 / build 112
 
 Seven selected Windows VM cases passed. See the [2.1.7 release notes](RELEASE-2.1.7.md).
