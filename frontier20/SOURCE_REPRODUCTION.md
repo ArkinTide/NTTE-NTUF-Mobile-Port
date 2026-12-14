@@ -1,6 +1,9 @@
 # Frontier source reproduction
 
-## Current 2.1.9 / build 114 source
+## Current 2.1.10 / build 115 source
+
+Use the accepted root `project/` and Android overlay. The Frontier mobile compiler scales generic `motion_add` calls to match the mobile frame step. To preserve Bubbles’ desktop NTUF recoil impulse, run `python frontier20/tools/bubbles_recoil_parity.py /path/to/generated/project` after generating Frontier scripts and before compiling. The patch changes only Bubbles’ `motion_add(gunangle, -3)` call, is idempotent, and fails if the expected call shape changes. Run `python frontier20/tools/test_bubbles_recoil_parity.py` to verify that the Bubbles impulse remains native while other movement calls stay scaled. Android versionCode is 3000115, iOS build is 115, and the save protocol remains 3004.
+## 2.1.9 / build 114 source
 
 Use this release's root `project/` and Android overlay. For a full local build with the separately obtained `blood.mod.gml` and Pillow, run `python frontier20/tools/blood_sprites.py /path/to/blood.mod.gml /path/to/project` after restoring the other game and mod assets. The Android versionCode is 3000114, iOS build is 114, and the save protocol remains 3004.
 

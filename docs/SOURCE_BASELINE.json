@@ -1,18 +1,18 @@
 {
-  "source_candidate": "2.1.9",
-  "version": "2.1.9",
-  "internal": 114,
-  "date": "2026-12-11",
-  "base_commit": "63a3862c7a997c94ea34d6af5eb8d10e167e837f",
-  "source_manifest_sha256": "530739e1e316e81293e58b02bac16d2d605d98ff62f378fad7e226a3078a41a4",
-  "native_acceptance_sha256": "11b77aac2291b04980abf21db6c19879d81154e4464495112122a64831f15383",
-  "mobile_delivery_sha256": "9614bc3fe1c7d931c428cb24c1c243fcef3d195ad7955f76db75fb79d3ce3d89",
+  "source_candidate": "2.1.10",
+  "version": "2.1.10",
+  "internal": 115,
+  "date": "2026-12-14",
+  "base_commit": "9c711151ccf6890aebd4b11f3d739211b8b54682",
+  "source_manifest_sha256": "864f2e9b1963f3cd5aa903bcf71edcca7fd5555403487874500d482fad0fa232",
+  "native_acceptance_sha256": "3591ae08b5d5824860abca9c0baa8d1c3426865f866c3514e23b71b2ab3de035",
+  "mobile_delivery_sha256": "9146d40fafc34e967f94d9fcd1a7e2aac38e02cb4e4840816775dd8c64ff2a3a",
   "development_regression": {
-    "path": "docs/validation/2.1.9-development-regression.json",
-    "sha256": "c484e5a4ba2588bbbf32505360e61d488276722690f888d96979b81d0762e0ca"
+    "path": "docs/validation/2.1.10-development-regression.json",
+    "sha256": "03c7effa528c8e2623cb4d3f7e350824f2aa0039100843d40c7f008264c42c8b"
   },
-  "vm_sha256": "f57fd0d209fd09e9a5cdb278fa44ce60885902e42273bd0cfd267064122866f0",
-  "input_sha256": "7fdd88a3bc9848d7b8530ccd5b05b48e74195a302dec0bdaa0a8726d07b5d0a7",
+  "vm_sha256": "13f3488dc56d41d59ff1392af8d3845bb900b42e1f688edb91a71b07ac07a8bb",
+  "input_sha256": "a8991794a17e184108b6d6a5da6921b0b912552c89af307966a382559f1084f5",
   "selected_windows_cases": [
     "CrownNaturalMenuTests",
     "CrownLoadoutNativeTests",
@@ -39,25 +39,25 @@
   ],
   "installers": {
     "android": {
-      "name": "NuclearThrone.NTTE-NTUF-Android-2.1.9.apk",
-      "bytes": 305987264,
-      "sha256": "b5a36c337197a2cc870a04e810a4c4bbf81170a30ef94325eb3952fc2ba8a3db"
+      "name": "NuclearThrone.NTTE-NTUF-Android-2.1.10.apk",
+      "bytes": 305987270,
+      "sha256": "4830df987f54140b64615358281265e847f9b0f4f9d0ac3a5500bb26806387db"
     },
     "ios": {
-      "name": "NuclearThrone.NTTE-NTUF-iOS-2.1.9.ipa",
-      "bytes": 213200816,
-      "sha256": "ee2fd7bed0c523a7b95ec4f8c37bc91fdb07952b76e5a4cdec3ff611d940b950"
+      "name": "NuclearThrone.NTTE-NTUF-iOS-2.1.10.ipa",
+      "bytes": 213200694,
+      "sha256": "b7ddedfc06761adaf013984c9873bba4151b7d8c4b17885e76863f10a9169d21"
     }
   },
-  "android_version_code": 3000114,
-  "ios_bundle_version": "114",
+  "android_version_code": 3000115,
+  "ios_bundle_version": "115",
   "game_build_save_protocol": 3004,
   "runtime_versions": {
-    "GAME_VERSION": "2.1.9",
-    "NTTE_RELEASE_VERSION": "2.1.9",
-    "NTTE_RELEASE_TAG": "2.1.9",
-    "compiler_ios": "2.1.9",
-    "compiler_android": "2.1.9"
+    "GAME_VERSION": "2.1.10",
+    "NTTE_RELEASE_VERSION": "2.1.10",
+    "NTTE_RELEASE_TAG": "2.1.10",
+    "compiler_ios": "2.1.10",
+    "compiler_android": "2.1.10"
   },
   "mobile_device_tested_this_round": false,
   "native_xcode_compilation_performed": false,

@@ -1,5 +1,9 @@
 # Validation notes
 
+## 2.1.10 · build 115
+
+The freshly compiled 2.1.10 Windows VM passed 13 selected regression cases. A focused source regression verified that Bubbles keeps the desktop `motion_add(gunangle, -3)` impulse while other scaled movement calls remain wrapped. Android and iOS packages passed structural/version checks. No physical device test or native Xcode compilation was performed.
+
 ## 2.1.9 · build 114
 
 The Windows VM exercised both touch movement modes, both settings' defaults and saved values, the hit effects, effect limits, and room cleanup. Android and iOS packages passed structural and version checks. No phones were tested.
