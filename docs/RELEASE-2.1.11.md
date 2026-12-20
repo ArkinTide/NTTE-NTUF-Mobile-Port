@@ -6,6 +6,8 @@
 - The preference text is USE ABILITY WITHOUT WEAPON ATTACKS in English and 使用技能时不同时进行武器攻击 in Simplified Chinese.
 - Bubble recoil keeps the desktop NTUF impulse and survives the two host physics steps needed by the 30 Hz race logic and 60 Hz Player Step.
 - Android packaging retains the existing package name and signing identity. The Android version is 2.1.11 with versionCode 3000116.
+- The iOS package keeps gameplay in landscape while the app-level orientation callback lets system alerts choose a compatible orientation. The iOS viewport normalizes portrait-ordered display dimensions to prevent a stretched landscape frame.
+- The final Android APK is aligned after packaging and signed with the retained NTTE identity. A release validator checks the complete APK, not only the native libraries.
 
 ## PC behaviour
 
@@ -21,7 +23,11 @@ Touch and controller inputs use the same preference gate. Turning the preference
 - project/scripts/scrFrontier_bubbles_preferences/scrFrontier_bubbles_preferences.gml
 - project/scripts/frCode_bubbles_race_281957844c/frCode_bubbles_race_281957844c.gml
 - project/objects/Player/Step_0.gml
+- tools/fix_ios_alert_orientation.py
+- tools/verify_android_installability.py
 
 ## Checks
 
 Fourteen selected Windows VM regression cases passed, including Bubble ability, preference, recoil, touch, and controller input paths at 30 Hz and 60 Hz. Physical Android device testing remains pending.
+
+Both repaired mobile packages pass static ZIP, signature, version, and orientation checks. Android APK alignment is checked again after the final resource changes. Physical iOS and Android installation checks remain pending. See docs/changes/2.1.11-mobile-package-alignment.md for the phone check list.
