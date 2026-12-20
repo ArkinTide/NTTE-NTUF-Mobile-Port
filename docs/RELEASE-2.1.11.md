@@ -23,6 +23,7 @@ Touch and controller inputs use the same preference gate. Turning the preference
 - project/scripts/scrFrontier_bubbles_preferences/scrFrontier_bubbles_preferences.gml
 - project/scripts/frCode_bubbles_race_281957844c/frCode_bubbles_race_281957844c.gml
 - project/objects/Player/Step_0.gml
+- project/scripts/scr_window_set_fullscreen/scr_window_set_fullscreen.gml
 - tools/fix_ios_alert_orientation.py
 - tools/verify_android_installability.py
 
@@ -30,4 +31,13 @@ Touch and controller inputs use the same preference gate. Turning the preference
 
 Fourteen selected Windows VM regression cases passed, including Bubble ability, preference, recoil, touch, and controller input paths at 30 Hz and 60 Hz. Physical Android device testing remains pending.
 
-Both repaired mobile packages pass static ZIP, signature, version, and orientation checks. Android APK alignment is checked again after the final resource changes. Physical iOS and Android installation checks remain pending. See docs/changes/2.1.11-mobile-package-alignment.md for the phone check list.
+Both packages passed ZIP, version and orientation checks. The APK also passed alignment and signature verification. The IPA requires re-signing before installation. Physical iOS and Android installation checks remain pending. See the [phone checklist](changes/2.1.11-mobile-package-alignment.md).
+
+## SHA-256 for the corrected 2.1.11 packages
+
+Check the IPA before re-signing it. Re-signing changes its hash.
+
+```text
+61a8bb5c2d4aad0a2e2a8a67474e509ee1b97b9398ae16a5648c0bb54a1fc549  NuclearThrone.NTTE-NTUF-Android-2.1.11.apk
+926da4d0481585f5f5e1b6a894db505cb8269e7c488674490710e88449d40958  NuclearThrone.NTTE-NTUF-iOS-2.1.11.ipa
+```

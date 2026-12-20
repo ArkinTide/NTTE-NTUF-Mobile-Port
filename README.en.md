@@ -2,13 +2,13 @@
 
 [Simplified Chinese](README.md) | [English](README.en.md)
 
-Android/iOS source for NTTE with **Uncharted Frontier (NTUF) 1.0.3.3**, Undergrowth, Details+ and Simplified Chinese support. Current version **2.1.10**, internal build **115**.
+Android/iOS source for NTTE with **Uncharted Frontier (NTUF) 1.0.3.3**, Undergrowth, Details+ and Simplified Chinese support. Current version **2.1.11**, internal build **116**.
 
-Get APK/IPA packages from the [existing MEGA folder](https://mega.nz/folder/PfIDSaSZ#ZcRokP34or9J0JofsIgrEA) and verify `SHA256SUMS-NTTE-NTUF-2.1.10.txt`. GitHub distributes text source and notes. iOS requires re-signing. See the [2.1.10 notes](docs/RELEASE-2.1.10.md).
+The maintainer publishes mobile packages in the [existing MEGA folder](https://mega.nz/folder/PfIDSaSZ#ZcRokP34or9J0JofsIgrEA). Check each download against the SHA-256 values in the [2.1.11 notes](docs/RELEASE-2.1.11.md) before re-signing the IPA. GitHub hosts the text source and release notes.
 
 ## What changed
 
-Restored Bubbles’ bubble-firing recoil to the desktop NTUF impulse.
+Bubbles keeps the desktop recoil across consecutive movement updates. Enable the character preference to use the ability without firing a weapon. This build also corrects Android APK alignment, iOS alert rotation and landscape proportions.
 
 ## Source and building
 
@@ -20,5 +20,5 @@ See [building](docs/BUILDING.en.md), [source policy](docs/SOURCE_ONLY.md) and
 [source restoration](frontier20/SOURCE_REPRODUCTION.md).
 
 [License](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md) are retained.
-This is an unofficial port. Previous releases include [2.1.9](docs/RELEASE-2.1.9.md), [2.1.7](docs/RELEASE-2.1.7.md), [2.0.2](docs/RELEASE-2.0.2.md),
+This is an unofficial port. Previous releases include [2.1.10](docs/RELEASE-2.1.10.md), [2.1.9](docs/RELEASE-2.1.9.md), [2.1.7](docs/RELEASE-2.1.7.md), [2.0.2](docs/RELEASE-2.0.2.md),
 [2.0.0](docs/RELEASE-2.0.0.md).
