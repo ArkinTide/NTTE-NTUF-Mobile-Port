@@ -2,8 +2,8 @@
 // Turning this preference off retains the authored hold-to-spray controls.
 function scrFRBubblesPreferenceName(_option) {
     var _icon=scrFRRaceNativeSprite("Map",0,sprMapIcon),
-        _name=scrNTTEFullIsSimplifiedChinese()?"按下技能后同时进行泡泡攻击"
-            :loc("CharacterPrefOptions:BubblesSimultaneous","PRESS ABILITY TO ADD BUBBLE ATTACKS");
+        _name=scrNTTEFullIsSimplifiedChinese()?"使用技能时不同时进行武器攻击"
+            :loc("CharacterPrefOptions:BubblesNoWeapon","USE ABILITY WITHOUT WEAPON ATTACKS");
     return "@("+sprite_get_name(_icon)+",0,0,-10) "+_name;
 }
 

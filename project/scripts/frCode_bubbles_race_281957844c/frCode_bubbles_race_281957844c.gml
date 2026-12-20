@@ -918,9 +918,11 @@ if ((sprite_index != spr_hurt)) {
 sprite_index = scrFRAreaSourceSprite(spr_fire);
 }
 }
-speed = (((maxspeed / timescale) + 2)) * timescale;
+ntte_bubbles_recoil_frames = 2;
 ;
-scrFRMotionAdd(gunangle, (- 3));
+speed = maxspeed + 2;
+;
+motion_add(gunangle, (- 3));
 ;
 if (frMacro_Characters_bubbles_race_gml_current_frame_active) {
 {
