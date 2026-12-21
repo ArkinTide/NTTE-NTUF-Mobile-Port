@@ -2,11 +2,13 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-NTTE 与 **Uncharted Frontier（NTUF）1.0.3.3** 的 Android／iOS 移植源码，保留 Undergrowth、Details+ 和简体中文。当前版本 **2.1.11**，内部构建 **116**。
+NTTE 与 **Uncharted Frontier（NTUF）1.0.3.3** 的 Android／iOS 移植源码，保留 Undergrowth、Details+ 和简体中文。当前版本 **2.1.11**，内部构建 **117**。
 
 维护者通过 [MEGA 下载文件夹](https://mega.nz/folder/PfIDSaSZ#ZcRokP34or9J0JofsIgrEA) 分发安装包。请按 [2.1.11 说明](docs/RELEASE-2.1.11.md) 核对 SHA-256，iOS 用户核对后需自行重新签名。GitHub 提供文本源码和版本说明。
 
 ## 本次修复
+
+修复完全退出游戏后读档，机器人重启界面可能缺少 YES 和 NO 的问题。鹦鹉和泡泡的头像与偏好文字垂直对齐。泡泡选项在简体中文下显示「一键切换发射泡泡」，其余语言显示「ONE-TAP BUBBLE TOGGLE」。
 
 泡泡的技能后坐力在连续移动更新中保持电脑版 NTUF 的力度。开启角色偏好后，使用技能时会暂停武器攻击。此版本还修正了 Android 安装包对齐、iOS 弹窗方向和横屏画面比例。
 

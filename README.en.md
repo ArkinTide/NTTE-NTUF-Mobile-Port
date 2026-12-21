@@ -2,11 +2,13 @@
 
 [Simplified Chinese](README.md) | [English](README.en.md)
 
-Android/iOS source for NTTE with **Uncharted Frontier (NTUF) 1.0.3.3**, Undergrowth, Details+ and Simplified Chinese support. Current version **2.1.11**, internal build **116**.
+Android/iOS source for NTTE with **Uncharted Frontier (NTUF) 1.0.3.3**, Undergrowth, Details+ and Simplified Chinese support. Current version **2.1.11**, internal build **117**.
 
 The maintainer publishes mobile packages in the [existing MEGA folder](https://mega.nz/folder/PfIDSaSZ#ZcRokP34or9J0JofsIgrEA). Check each download against the SHA-256 values in the [2.1.11 notes](docs/RELEASE-2.1.11.md) before re-signing the IPA. GitHub hosts the text source and release notes.
 
 ## What changed
+
+Robot’s reboot screen now restores both YES and NO when continuing a saved run after closing the game. The Parrot and Bubbles portraits align with their preference labels. Bubbles uses “一键切换发射泡泡” in Simplified Chinese and “ONE-TAP BUBBLE TOGGLE” in all other languages.
 
 Bubbles keeps the desktop recoil across consecutive movement updates. Enable the character preference to use the ability without firing a weapon. This build also corrects Android APK alignment, iOS alert rotation and landscape proportions.
 

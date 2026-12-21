@@ -61,9 +61,28 @@ def transform_surgery(source):
     return replace_once(source, SURGERY_OLD, SURGERY_NEW, 'Surgery tooltip')
 
 
+ROBOT_FACTORY = 'frMacro_Areas_cyberspace_area_gml_call(frMacro_Areas_cyberspace_area_gml_scr.create_button, _frl__x, _frl__y, mskNone, fr_Areas_cyberspace_area_gml_BluescreenButton_click, fr_Areas_cyberspace_area_gml_BluescreenButton_hover)'
+ROBOT_DIRECT = 'fr_dependencies_libMenu_mod_gml_libButton_create(_frl__x, _frl__y)'
+ROBOT_FIELDS = '// Reboot is a gameplay prompt. A cold Continue may run before the menu\n// factory and libGeneral\'s libButton registry are available. The static\n// constructor also covers a later repair of either missing choice.\nname = "fr_robotRebootChoice";\nfr_bluescreenbutton = true;\nvisible = true;\non_draw = fr_dependencies_libMenu_mod_gml_libButton_draw;'
+ROBOT_DYNAMIC = 'sprite_index = scrFRAreaSourceSprite(_frl__spr);\nmask_index = global.fr_module_vars[$ "area:cyberspace"].mskBluescreenButton;'
+ROBOT_SPRITE = 'sprite_index = scrFRBluescreenChoiceSprite117(_frl__yes);\nmask_index = sprFR_mskBluescreenButton_09df0919d91e;'
+
+
 def transform_cyberspace(source):
     source = replace_once(source, CONTROLLER_OLD, CONTROLLER_NEW, 'Robot choice recovery')
-    return replace_once(source, CLICK_OLD, CLICK_NEW, 'Robot commit guard')
+    source = replace_once(source, CLICK_OLD, CLICK_NEW, 'Robot commit guard')
+    # Persist the gameplay-only constructor when regenerating the project.
+    if 'fr_robotRebootChoice' in source:
+        if not all(x in source for x in (ROBOT_DIRECT, ROBOT_FIELDS, ROBOT_SPRITE)):
+            raise RuntimeError('Incomplete Robot reboot choice hook')
+        return source
+    if ROBOT_FACTORY not in source and 'BluescreenButton_create(' not in source:
+        return source  # Partial source snippets used by the menu hook tests.
+    source = replace_once(source, ROBOT_FACTORY, ROBOT_DIRECT, 'Robot constructor')
+    if source.count('fr_bluescreenbutton = true;') != 1:
+        raise RuntimeError('Robot reboot choice marker changed')
+    source = source.replace('fr_bluescreenbutton = true;', ROBOT_FIELDS, 1)
+    return replace_once(source, ROBOT_DYNAMIC, ROBOT_SPRITE, 'Robot choice art')
 
 
 def transform_gui(source):

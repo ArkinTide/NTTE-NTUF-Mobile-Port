@@ -1,5 +1,5 @@
 // Preference persistence and edge policy. The separate Bubbles212 case lets
-// actual 30/60Hz Player frames prove simultaneous weapon fire and source bubble spray.
+// actual 30/60Hz Player frames prove weapon suppression and source bubble spray.
 function scrFRBubblesPreference212Tests() {
     assert(os_type==os_windows && scrNTTEFullSmokeEnabled() && scrFREnabled()
         && instance_exists(Player) && !instance_exists(GenCont) && !instance_exists(MenuOptions),
@@ -33,11 +33,11 @@ function scrFRBubblesPreference212Tests() {
         scrFRBubblesToggleInput(_p.index);scrFRBubblesAttackInput205(_p.index);
         assert(KeyCont.hold_spec[_p.index] && KeyCont.press_spec[_p.index]
             && KeyCont.hold_fire[_p.index] && KeyCont.press_fire[_p.index]
-            && !scrFRBubblesWeaponBlocked205(_p),
-            "Sampled attack did not preserve weapon input while adding Bubbles skill");
+            && scrFRBubblesWeaponBlocked205(_p),
+            "Sampled attack did not suppress weapon input while using Bubbles skill");
         assert(_p.ntte_charge_primary==_intent && _charged.charge==7
             && _charged.chrg==8 && _charged.chrg_num==9 && _p.clicked,
-            "Enabling simultaneous bubbles cancelled a charged weapon or its pending click");
+            "Using Bubbles skill cancelled a charged weapon or its pending click");
         _p.ntte_charge_primary=_old_charge;_p.clicked=_old_click;
         KeyCont.hold_fire[_p.index]=false;KeyCont.press_fire[_p.index]=false;
         KeyCont.release_fire[_p.index]=true;KeyCont.press_spec[_p.index]=false;
@@ -100,5 +100,5 @@ function scrFRBubblesPreference212Tests() {
         for(var _i=0;_i<array_length(_files);++_i) if(file_exists(_files[_i])) file_delete(_files[_i]);
         assert(ds_map_write(_map)==_bytes,"Bubbles preference fixture changed the original save map");
     }
-    scrNTTESmokeLog("PASS NTUF BUBBLES212 saved bits/default, real touch mode button, simultaneous fire/release mapping, preserved charge/click, disabled preference, JSON, menu and other race");
+    scrNTTESmokeLog("PASS NTUF BUBBLES212 saved bits/default, weapon-suppressed skill/release mapping, preserved charge/click, disabled preference, JSON, menu and other race");
 }

@@ -1,43 +1,34 @@
-# NTTE + NTUF 2.1.11 / build 116
+# NTTE + NTUF 2.1.11 · build 117
 
-## Changes
+[下载安装包和 SHA-256 清单 / Download both installers and checksums](https://mega.nz/folder/PfIDSaSZ#ZcRokP34or9J0JofsIgrEA)
 
-- Bubble's character preference now maps the ability button to the Bubble ability and suppresses weapon firing for the duration of that ability mode.
-- The preference text is USE ABILITY WITHOUT WEAPON ATTACKS in English and 使用技能时不同时进行武器攻击 in Simplified Chinese.
-- Bubble recoil keeps the desktop NTUF impulse and survives the two host physics steps needed by the 30 Hz race logic and 60 Hz Player Step.
-- Android packaging retains the existing package name and signing identity. The Android version is 2.1.11 with versionCode 3000116.
-- The iOS package keeps gameplay in landscape while the app-level orientation callback lets system alerts choose a compatible orientation. The iOS viewport normalizes portrait-ordered display dimensions to prevent a stretched landscape frame.
-- The final Android APK is aligned after packaging and signed with the retained NTTE identity. A release validator checks the complete APK, not only the native libraries.
+## 简体中文
 
-## PC behaviour
+- 修复完全退出游戏后读档，机器人重启界面可能缺少 YES 和 NO 的问题。鹦鹉和泡泡的头像与偏好文字垂直对齐。泡泡选项在简体中文下显示「一键切换发射泡泡」，其余语言显示「ONE-TAP BUBBLE TOGGLE」。
+- 保留泡泡的后坐力修复。开启角色偏好后，使用技能时不会同时发射武器。
+- Android 沿用原包名和签名，versionCode 为 3000117。iOS 构建号为 117，保留横屏比例和系统弹窗方向修复，安装前需重新签名。存档协议仍为 3004。
+- Windows 游戏运行器通过 14 项测试，包括新旧存档跨进程载入、30 帧和 60 帧下的触摸选择以及中英文菜单绘制。两端均未进行手机实测。
 
-The Windows NTUF behavior keeps the desktop recoil impulse. The Bubble ability preference controls the ability input and weapon suppression described above.
+## English
 
-## Mobile differences
+- Robot’s reboot screen now restores both YES and NO when continuing a saved run after closing the game. The Parrot and Bubbles portraits align with their preference labels. Bubbles uses “一键切换发射泡泡” in Simplified Chinese and “ONE-TAP BUBBLE TOGGLE” in all other languages.
+- Bubbles keeps the desktop recoil and suppresses weapon fire while the ability mode is active.
+- Android retains the signing identity and package name with versionCode 3000117. iOS build 117 retains the landscape and alert orientation fixes and requires re-signing. Save format 3004 is unchanged.
+- Fourteen Windows VM cases passed, including cross-process Continue with old and new saves, 30 and 60 Hz touch input, and menu rendering in both languages. Neither build was tested on a phone.
 
-Touch and controller inputs use the same preference gate. Turning the preference off restores the independent weapon and ability controls.
+## SHA-256
 
-## Files
+Check the IPA before re-signing it.
 
-- project/scripts/scrFrontier_bubbles_attack205/scrFrontier_bubbles_attack205.gml
-- project/scripts/scrFrontier_bubbles_preferences/scrFrontier_bubbles_preferences.gml
-- project/scripts/frCode_bubbles_race_281957844c/frCode_bubbles_race_281957844c.gml
-- project/objects/Player/Step_0.gml
-- project/scripts/scr_window_set_fullscreen/scr_window_set_fullscreen.gml
-- tools/fix_ios_alert_orientation.py
-- tools/verify_android_installability.py
+~~~text
+bd06c2680febc26ce448b423f807ec77829c17f64ec9745aab666eadfcab4254  NuclearThrone.NTTE-NTUF-Android-2.1.11-build117.apk
+1584878f1fcd9a969a8519c10f33fc4f3825d64fd6bf77d1fe5d209f17fb61c5  NuclearThrone.NTTE-NTUF-iOS-2.1.11-build117.ipa
+~~~
 
-## Checks
+## Regression coverage
 
-Fourteen selected Windows VM regression cases passed, including Bubble ability, preference, recoil, touch, and controller input paths at 30 Hz and 60 Hz. Physical Android device testing remains pending.
+The reboot buttons now use the static button constructor and their own sprites. The owner repairs a missing choice until the first decision commits. A Windows test reproduced the blank divider by making the menu factory unavailable. This tests a failure path and does not establish the exact trigger on a phone.
 
-Both packages passed ZIP, version and orientation checks. The APK also passed alignment and signature verification. The IPA requires re-signing before installation. Physical iOS and Android installation checks remain pending. See the [phone checklist](changes/2.1.11-mobile-package-alignment.md).
+Run the resume tests in separate processes using the Windows smoke runner. Supply `--ntte-full-smoke` with `--ntte-full-case=FrontierBluescreenUI218ResumeYes30Tests` and `--robot-write`. Copy the resulting `robot-checkpoint.dat` into an isolated game working directory. Use `--robot-read` with the same case or `FrontierBluescreenUI218ResumeNo60Tests`. Adding `--robot-nomenu` removes the generic menu factory and retires one child during the prompt. Check `robot-choices.png`, the accepted choice, and the final destination or game-over state.
 
-## SHA-256 for the corrected 2.1.11 packages
-
-Check the IPA before re-signing it. Re-signing changes its hash.
-
-```text
-61a8bb5c2d4aad0a2e2a8a67474e509ee1b97b9398ae16a5648c0bb54a1fc549  NuclearThrone.NTTE-NTUF-Android-2.1.11.apk
-926da4d0481585f5f5e1b6a894db505cb8269e7c488674490710e88449d40958  NuclearThrone.NTTE-NTUF-iOS-2.1.11.ipa
-```
+The package checks cover the retained iOS runner, landscape viewport, device orientations, ZIP integrity, Android v1/v2 signatures, signing certificate, package metadata and 16 KB native library alignment. On phones, test Continue after fully closing the app, tap both choices in separate runs and scroll to the final two preference rows.

@@ -1,10 +1,10 @@
 // Release numbering is independent of GAME_BUILD, which belongs to save formats.
 
-#macro NTTE_RELEASE_NUMBER 115
+#macro NTTE_RELEASE_NUMBER 117
 
-#macro NTTE_RELEASE_TAG "2.1.10"
+#macro NTTE_RELEASE_TAG "2.1.11"
 
-#macro NTTE_RELEASE_VERSION "2.1.10"
+#macro NTTE_RELEASE_VERSION "2.1.11"
 
 #macro NTTE_RELEASE_REPO "https://github.com/ArkinTide/NTTE-NTUF-Mobile-Port"
 

@@ -14,7 +14,7 @@ from zipfile import ZIP_STORED, ZipFile
 
 PACKAGE = "com.arkintide.nuclearthronentte"
 VERSION_NAME = "2.1.11"
-VERSION_CODE = 3000116
+VERSION_CODE = 3000117
 MIN_SDK = 21
 TARGET_SDK = 36
 CERTIFICATE_SHA256 = "bbf4736b3ccdbc822ffd46d148780a05fec6a20a19d00f67afc3808f596bbe81"
