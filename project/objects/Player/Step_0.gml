@@ -19,6 +19,7 @@ scrNTTEFullBonusSpiritStep()
 scrNTTEFullBonusPlayerStep();
 var _is_local = scr_player_is_local(index)
 
+
 if (hp < 0) hp = 0
 
 if (lsthealth >= max_hp) lsthealth = max_hp
@@ -710,9 +711,14 @@ if can_spirit && !spirit && hp >= max_hp && max_hp > 1 {
 }
 
 var _ntte_walk_cap=scrNTTEFullPlayerWalkCap(maxspeed);
-if speed > _ntte_walk_cap {
+if (!variable_instance_exists(id, "ntte_bubbles_recoil_frames")) ntte_bubbles_recoil_frames=0;
+var _ntte_keep_bubbles_recoil=ntte_bubbles_recoil_frames > 0;
+if (!_ntte_keep_bubbles_recoil && speed > _ntte_walk_cap) {
 	speed = _ntte_walk_cap
 }
+// Race logic is dispatched at 30 Hz while Player Step runs at 60 Hz.
+// Keep the recoil exemption through both host physics steps.
+if (_ntte_keep_bubbles_recoil) ntte_bubbles_recoil_frames -= 1;
 
 if KeyCont.hold_spec[index] && scr_skill_get(mut_throne_butt) && race == Race.Fish {
 	// 60/120 帧去掉 round()：hspeed 已 ×ts（60 帧只有一半），

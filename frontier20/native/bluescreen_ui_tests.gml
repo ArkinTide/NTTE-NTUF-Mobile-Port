@@ -75,6 +75,8 @@ function scrFRBluescreenUITestsSnapshot(_s,_label) {
     var _row={label:_label,host:_s.host,frame:current_frame,ready:scrFRReadyTick(),
         serial:scrFRLogicSerial(),area:GameCont.area,subarea:GameCont.subarea,
         players:instance_number(Player),gameover:instance_exists(GameOver),
+        paused:UberCont.paused,unlock:instance_number(UnlockScreen),
+        portrait:scrNTTEFullUnlockPendingPortrait(),pending_robot:scrFRBluescreenPendingAdmission204(),
         player:scrFRBluescreenUITestsActor(scrFRPlayerFind(_s.slot)),
         controller:scrFRBluescreenUITestsActor(_s.controller),buttons:_rows,portals:_portals,
         bindings:_bindings,view:[view_xview,view_yview,view_width,view_height],
@@ -135,6 +137,19 @@ function scrFRBluescreenUITestsDraw() {
     if(is_undefined(_s)) return;
     _s.draws++;
     _s.drawn_host=_s.host;
+    if((_s.phase==2 || _s.phase==3) && instance_exists(_s.controller)
+        && _s.controller.blueTime>=123 && !(_s[$ "gui_saved"]??false)) {
+        // application_surface contains the room only. Capture the actual
+        // GUI-End rendering separately so an invisible choice fails the test.
+        _s.gui_saved=true;
+        var _target=surface_create(gui_w,gui_h);
+        surface_set_target(_target);
+        draw_clear_alpha(c_black,0);
+        scrFRBluescreen214DrawGui();
+        surface_reset_target();
+        surface_save(_target,working_directory+"robot-choices.png");
+        surface_free(_target);
+    }
 }
 function scrFRBluescreenUITestsBindingDraw() {
     var _s=scrFRBluescreenUITestsState();
@@ -217,11 +232,42 @@ function scrFRBluescreenUITestsStart(_driver,_rate=30,_accept=true,_entry_mode="
     // EventTests' authenticated room disposal/async GenCont boundary so the
     // real source Wibbly manager is created by ordinary generation.
     _driver.fr_event_index=0;
+    // Optional two-process run. The reader imports the writer's exact bytes
+    // before ever generating a fresh level or creating a Robot in this VM.
+    var _s=_driver.fr_bluescreen_ui;
+    _s.cold_mode="";_s.no_menu=false;
+    if(_entry_mode=="resume") for(var _i=1;_i<=parameter_count();++_i) {
+        if(parameter_string(_i)=="--robot-write") _s.cold_mode="write";
+        if(parameter_string(_i)=="--robot-read") _s.cold_mode="read";
+        if(parameter_string(_i)=="--robot-nomenu") _s.no_menu=true;
+    }
+    if(_s.cold_mode=="read") {
+        assert(savegame_file==working_directory+"smoke-save/savegame.dat","Isolated checkpoints only");
+        directory_create(working_directory+"smoke-save");
+        var _src=working_directory+"robot-checkpoint.dat";
+        assert(file_exists(_src),"Missing external Robot checkpoint");
+        if(file_exists(savegame_file)) file_delete(savegame_file);
+        file_copy(_src,savegame_file);
+        assert(file_exists(savegame_file),"Failed to stage the writer checkpoint");
+        _s.saved_game=GameCont.id;_s.saved_player=Player.id;_s.phase=-3;
+        scrFRSessionPrepare();
+        instance_destroy(Player,false);instance_destroy(GameCont,false);instance_destroy(Vlambeer,false);
+        _driver.fr_event_room_marker=instance_create(0,0,FRMarker);
+        room_restart();return;
+    }
     scrFREventTestsPrepare(_driver,1,1,0,[]);
 }
 function scrFRBluescreenUITestsStep(_driver) {
     var _s=_driver.fr_bluescreen_ui;
     _s.host++;
+    // A clean profile may show an unlock after death. Acknowledge only a
+    // visible unlock, through its own input event, before awaiting GameOver.
+    if((_s.phase==5 && !_s.accept) || (!_s.eligible && _s.phase==1)) {
+        with(UnlockScreen) if(visible && can_continue)
+            event_perform(ev_mouse,ev_global_left_release);
+        if(scrNTTEFullUnlockPendingPortrait() && (_s.host mod 12)<2)
+            KeyCont.press_fire[_s.slot]=true;
+    }
     scrFRBluescreenUITestsCheck(_s,_s.host<_s.rate*180,
         "Bluescreen UI and real Cyberspace exit lifecycle exceeded180seconds");
     if(scrFRReadyTick()) _s.ticks++;
@@ -268,6 +314,14 @@ function scrFRBluescreenUITestsStep(_driver) {
             directory_create(working_directory+"smoke-save");
             scrSavegameSave();
             scrFRBluescreenUITestsCheck(_s,file_exists(savegame_file),"Robot checkpoint writer did not produce a file");
+            if(_s.cold_mode=="write") {
+                var _dst=working_directory+"robot-checkpoint.dat";
+                if(file_exists(_dst)) file_delete(_dst);
+                file_copy(savegame_file,_dst);
+                assert(file_exists(_dst),"Failed to preserve Robot checkpoint");
+                scrNTTESmokeLog("PASS Robot cold checkpoint written");
+                game_end();return false;
+            }
             _s.saved_game=GameCont.id;_s.saved_player=Player.id;_s.phase=-3;
             scrFRBluescreenUITestsSnapshot(_s,"native-Robot-checkpoint-written");
             scrFRSessionPrepare();
@@ -310,12 +364,25 @@ function scrFRBluescreenUITestsStep(_driver) {
             && instance_number(Player)==1 && scrFRPlayerRace(_s.slot)=="robot",
             "Genuine Robot death failed its one authored native admission/revive");
         _s.controller=_controllers[0];_s.player=scrFRPlayerFind(_s.slot);
+        // Exercise a cold entry with the optional menu factory unavailable.
+        // Restore the registry before leaving the isolated prompt.
+        if(_s.no_menu) {
+            var _lib=global.fr_module_vars[$ "area:cyberspace"].scr;
+            _s.old_factory=_lib.create_button;
+            _lib.create_button=undefined;
+        }
         _s.deathcause=GameCont.deathcause;_s.phase=2;
         scrFRBluescreenUITestsSnapshot(_s,"natural-controller");return false;
     }
     if(_s.phase==2) {
         var _buttons=scrFRBluescreenUITestsButtons();
-        if(array_length(_buttons)==0) return false;
+        if(array_length(_buttons)==0) {
+            if(_s.controller.blueTime>135) {
+                scrFRBluescreenUITestsSnapshot(_s,"missing-after-prompt");
+                scrFRBluescreenUITestsCheck(_s,false,"No live choices after Robot prompt");
+            }
+            return false;
+        }
         scrFRBluescreenUITestsSnapshot(_s,"natural-buttons");
         scrFRBluescreenUITestsCheck(_s,array_length(_buttons)==2,"Natural admission UI did not create exactly YES and NO");
         _s.button_ids=[];
@@ -326,9 +393,16 @@ function scrFRBluescreenUITestsStep(_driver) {
             if(_button.yesButton==_s.accept) _s.button=_button;
         }
         scrFRBluescreenUITestsCheck(_s,instance_exists(_s.button),"Natural admission omitted the requested YES/NO button");
-        _s.visible_after=_s.draws+3;_s.phase=3;return false;
+        _s.visible_after=_s.draws+(_s.cold_mode=="read"?_s.rate:3);_s.phase=3;return false;
     }
     if(_s.phase==3) {
+        if(_s.no_menu && !(_s[$ "retired_one"]??false)) {
+            _s.retired_one=true;
+            instance_destroy(_s.button,false);
+            _s.button=noone;
+            _s.phase=2;
+            return false;
+        }
         if(_s.draws<_s.visible_after) return false;
         var _button=_s.button,_bx=_button.x-sprite_get_xoffset(_button.sprite_index),
             _by=_button.y-sprite_get_yoffset(_button.sprite_index);
@@ -344,6 +418,7 @@ function scrFRBluescreenUITestsStep(_driver) {
         for(var _i=0;_i<array_length(_s.button_ids);++_i)
             scrFRBluescreenUITestsCheck(_s,(_s.draw_counts[$ string(_s.button_ids[_i])]??0)>=2,
                 "Naturally generated admission button did not draw on two actual host frames");
+        if(_s.no_menu) global.fr_module_vars[$ "area:cyberspace"].scr.create_button=_s.old_factory;
         _s.phase=4;_s.click_at=_s.host;return false;
     }
     if(_s.phase==4) {
@@ -392,7 +467,10 @@ function scrFRBluescreenUITestsStep(_driver) {
                 "YES lost the real reboot/connection Draw callback before its native transition");
             _s.destination_at=_s.host;_s.phase=6;return false;
         }
-        if(!instance_exists(GameOver) || _s.host-_s.clicked_at<30*_s.rate/30) return false;
+        if(!instance_exists(GameOver) || _s.host-_s.clicked_at<30*_s.rate/30) {
+            if(_s.host-_s.clicked_at==_s.rate*5) scrFRBluescreenUITestsSnapshot(_s,"delayed-gameover");
+            return false;
+        }
         scrFRBluescreenUITestsCheck(_s,!instance_exists(Player)
             && array_length(scrFRBluescreenUITestsButtons())==0
             && GameCont.deathcause==_s.deathcause,"NO revived/replayed or changed deathcause on a later native frame");
