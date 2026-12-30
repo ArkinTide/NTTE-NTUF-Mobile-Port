@@ -701,6 +701,7 @@ if(scrNTTEFullSmokeAsyncCase("FrontierBloodlust205Tests")) {scrFRIntegrationTest
         if(scrNTTEFullSmokeCase("MergedSpriteHistoryIndexNativeTests")) scrNTTEFullMergedSpriteHistoryIndexNativeTests();
         if(scrNTTEFullSmokeCase("ConsoleOptionNativeTests")) scrNTTEFullConsoleOptionNativeTests();
         if(scrNTTEFullSmokeCase("MountedAbilityInputNativeTests")) scrNTTEFullMountedAbilityInputNativeTests();
+        if(scrNTTEFullSmokeCase("AimCandidates119Tests")) scrNTTEAimCandidates119Tests();
         if(scrNTTEFullSmokeCase("GamepadAutoAimNativeTests")) scrNTTEFullGamepadAutoAimNativeTests();
         if(scrNTTEFullSmokeCase("CharmAlarmBirthCaptureNativeTests")) scrNTTEFullCharmAlarmBirthCaptureNativeTests();
         if(scrNTTEFullSmokeCase("FriendlyMonsterShotTests")) scrNTTEFullFriendlyMonsterShotTests();

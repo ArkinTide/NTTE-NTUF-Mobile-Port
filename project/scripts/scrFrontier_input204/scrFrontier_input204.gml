@@ -7,11 +7,16 @@ function scrFRMenuTouchPoll204() {
     // authored menu query runs after that advance in the same hardware frame.
     // Resampling there used to clear an off-tick short press on its release.
     if((_state[$ "host_frame204"]??-1)==_host) return;
-    if(_state.ready) _state.pending=array_create(5,undefined);
     for(var _i=0;_i<5;++_i) {
-        var _sample={x:scrFRTouchX(_i),y:scrFRTouchY(_i),held:scrFRTouchHeld(_i)};
-        _state.samples[_i]=_sample;
-        if(scrFRTouchPressed(_i)) _state.pending[_i]=_sample;
+        if(_state.ready) _state.pending[_i]=undefined;
+        var _held=scrFRTouchHeld(_i),_pressed=scrFRTouchPressed(_i);
+        // No coordinate conversion or new struct for unused hardware slots.
+        if(!_held && !_pressed) {_state.samples[_i]=undefined;continue;}
+        var _sample=_state.samples[_i];
+        if(is_undefined(_sample)) {_sample={x:0,y:0,held:false};_state.samples[_i]=_sample;}
+        _sample.x=scrFRTouchX(_i);_sample.y=scrFRTouchY(_i);_sample.held=_held;
+        // A held finger can move before the next 30 Hz tick; freeze the press position.
+        if(_pressed) _state.pending[_i]={x:_sample.x,y:_sample.y,held:_held};
     }
     _state.frame=current_frame;_state.ready=scrFRReadyTick();_state.host_frame204=_host;
 }
@@ -64,7 +69,7 @@ function scrFRPocketTeleporterStep204() {
             fr_dashaugment_cooldown=0;fr_dashaugment_swapcooldown=0;
         }
         var _state=scrFRPocketTeleporterInput204(index),_pending=_state.pending;
-        _state.pending=[];
+        if(array_length(_pending)>0) _state.pending=[];
         if(!can_walk) {_state.last=-1000000;continue;}
         for(var _i=0;_i<array_length(_pending);++_i) {
             var _tap=_pending[_i];
@@ -126,10 +131,18 @@ function scrFRGamepadDevice204(_logical) {
     if(_logical>=INPUT_MAX_PLAYERS) return -1;
     var _frame=global.__input_frame;
     if(!variable_global_exists("fr_gamepad_poll204") || global.fr_gamepad_poll204!=_frame) {
-        var _count=gamepad_get_device_count(),_available=array_create(_count,false),
-            _previous=variable_global_exists("fr_gamepad_map204")?global.fr_gamepad_map204:[];
-        for(var _i=0;_i<_count;++_i) _available[_i]=gamepad_is_connected(_i) && gamepad_button_count(_i)>0;
-        global.fr_gamepad_map204=scrFRGamepadMap204(_available,_previous,INPUT_MAX_PLAYERS);
+        var _count=gamepad_get_device_count();
+        static _available=[];
+        var _changed=_count!=array_length(_available) || !variable_global_exists("fr_gamepad_map204");
+        if(_count!=array_length(_available)) _available=array_create(_count,false);
+        for(var _i=0;_i<_count;++_i) {
+            var _connected=gamepad_is_connected(_i) && gamepad_button_count(_i)>0;
+            if(_available[_i]!=_connected) {_available[_i]=_connected;_changed=true;}
+        }
+        if(_changed) {
+            var _previous=variable_global_exists("fr_gamepad_map204")?global.fr_gamepad_map204:[];
+            global.fr_gamepad_map204=scrFRGamepadMap204(_available,_previous,INPUT_MAX_PLAYERS);
+        }
         global.fr_gamepad_poll204=_frame;
     }
     return global.fr_gamepad_map204[_logical];

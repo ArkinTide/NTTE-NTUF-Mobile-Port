@@ -1,6 +1,6 @@
 // 对外显示的完整版本号（可含 "-" 等非数字字符）
 
-#macro GAME_VERSION "2.1.12"
+#macro GAME_VERSION "2.1.13"
 
 // 内部构建号：必须是纯数字 —— 参与存档版本校验 / 联机握手 / 每日数据上报
 
@@ -17,6 +17,9 @@
 global.string_split_list = ds_list_create()
 
 
+
+// Restrict game content, not UIKit alerts, to either landscape orientation.
+if (os_type == os_ios || os_type == os_android) os_set_orientation_lock(true, false)
 
 version = GAME_VERSION
 
@@ -222,6 +225,7 @@ show_weekly_results_menu = false
 
 
 
+global.ntte_aim_candidates = ds_list_create()
 global.lis_walls_visible = ds_list_create()
 
 global.lis_floors_visible = ds_list_create()
@@ -274,6 +278,7 @@ lastinputframe = 0
 
 touch_duration = [0, 0, 0, 0]
 
+volume_capture = false
 volqueue = -1
 
 

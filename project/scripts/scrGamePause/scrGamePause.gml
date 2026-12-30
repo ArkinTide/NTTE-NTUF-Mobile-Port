@@ -5,9 +5,7 @@ function scrGamePause() {
 		paused = true
 	    want_pause = 2
 		
-		if (os_type == os_android && opt_volumecontrol) {
-			SetVolumeControl(false)
-		}
+		scrNTTEVolumeSync()
 		
 	    splatindex = 0
 		
@@ -48,9 +46,7 @@ function scrGameUnpause() {
 		quit_pause = true
 		want_pause = 0
 		
-		if (os_type == os_android && opt_volumecontrol) {
-			SetVolumeControl(true)
-		}
+		scrNTTEVolumeSync()
     }
 	
 	instance_destroy(PauseButton)

@@ -158,3 +158,7 @@ GameMaker 当前 `.yy` 导出模板仍可能带上游占位 Bundle Name，不能
 
 原 NTTE：<https://github.com/Yokinman/NTTE>；Undergrowth：<https://attfooy.itch.io/undergrowth>；Details+：<https://wigglercola.itch.io/detailsplus>。
 不要将补齐的文件复制回受版本控制的源码。提交前运行 `python tools/audit_source_only.py --index`。
+
+## Android 音量键（2.1.13 起）
+
+正式 APK 必须包含项目的 YYExtra 扩展。优先使用 GameMaker 导出的 Java 源码及清单。在沿用已授权的旧版运行器时，`tools/android_input_bridge.py` 的 `build_bridge` 编译项目 Java 文件，先以模拟按键验证按下、长按、双键和释放，再通过 D8 生成扩展 DEX。测试替身不能打包。仅当原包不含扩展时，使用 `register_extension` 为兼容的 UTF-16 二进制清单添加元数据，并在 Android 的 options.ini 中注册同一扩展。打包后运行 `tools/verify_android_installability.py`，检查安装签名、扩展和原生库对齐情况。

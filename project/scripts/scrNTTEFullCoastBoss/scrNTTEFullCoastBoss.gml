@@ -26,10 +26,13 @@ function scrNTTEFullCoastBossBecomeStep() {
         }
     }
     if (part>0) {
-        var _size=4*part;
-        scrNTTESolidWallMaterialize(bbox_left-_size-_size*image_xscale,bbox_top,bbox_right-1+_size-_size*image_xscale,bbox_bottom-1);
-        var _walls=scrNTTEFullRectInstances(bbox_left-_size-_size*image_xscale,bbox_top,bbox_right-1+_size-_size*image_xscale,bbox_bottom-1,Wall)
-        for(var _i=0;_i<array_length(_walls);++_i) with (_walls[_i]) { instance_create(x,y,FloorExplo); instance_destroy() }
+        // Native broad phase: an already cleared skull should not scan every wall each step.
+        var _size=4*part,_left=bbox_left-_size-_size*image_xscale,_right=bbox_right-1+_size-_size*image_xscale;
+        if (collision_rectangle(_left,bbox_top,_right,bbox_bottom-1,Wall,false,false)!=noone) {
+            scrNTTESolidWallMaterialize(_left,bbox_top,_right,bbox_bottom-1);
+            var _walls=scrNTTEFullRectInstances(_left,bbox_top,_right,bbox_bottom-1,Wall)
+            for(var _i=0;_i<array_length(_walls);++_i) with (_walls[_i]) { instance_create(x,y,FloorExplo); instance_destroy() }
+        }
         if (part>=sprite_get_number(spr_idle)-1) {
             var _boss=instance_create(x-image_xscale*8,y-6,NTTEFullCoastBoss)
             _boss.x=_boss.xstart; _boss.y=_boss.ystart; _boss.right=image_xscale
@@ -71,9 +74,12 @@ function scrNTTEFullCoastBossBecomeCleanup() {
 }
 function scrNTTEFullCoastBossBecomeDeath() {
     scrNTTEFullCoastBossBecomeCleanup()
+    // Successful donations transform via instance_destroy(id,false), not a break.
+    if (hp>0) return;
+    with (scrWeaponPickupCreate(x,y,wep_ntte_bone)) motion_add(random(360),3*timescale)
     if (part>0) {
         snd_play(sndOasisDeath)
-        repeat(part) { with (scrWeaponPickupCreate(x,y,wep_ntte_bone)) motion_add(random(360),3*timescale); repeat(2) instance_create(x,y,Bubble) }
+        repeat(2*part) instance_create(x,y,Bubble)
     }
     else for(var _a=direction;_a<direction+360;_a+=36) with (instance_create(x,y,Dust)) motion_set(_a,3*timescale)
 }

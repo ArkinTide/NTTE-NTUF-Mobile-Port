@@ -37,7 +37,7 @@ if !is_mobile {
 }
 
 if index != -1 or (volume_control_command == 1) {
-    if device_mouse_check_button_pressed(index, mb_left) or (volume_control_command == 1) {
+    if (volume_control_command == 1) or (index != -1 && device_mouse_check_button_pressed(index, mb_left)) {
 		if can_forever or forever {
 			forever ^= 1
 			

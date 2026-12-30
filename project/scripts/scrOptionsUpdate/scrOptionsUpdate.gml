@@ -28,7 +28,7 @@ function scrOptionsUpdate() {
         opt_hiddensticks = save_get_option("controls", "hiddensticks", false)
         opt_pausebutton = save_get_option("options", "pausebutton", mobile)
         opt_volumecontrol = save_get_option("options", "volumecontrol", mobile)
-        if(os_type==os_android) SetVolumeControl(opt_volumecontrol && instance_exists(Player) && !paused);
+        if(os_type==os_android && variable_instance_exists(id,"volqueue")) scrNTTEVolumeSync();
         opt_fixsight = save_get_option("controls", "fixsight", false)
 		
 		opt_fullscreen = save_get_option("options", "fullscreen", true)

@@ -2,11 +2,18 @@
 
 [Simplified Chinese](README.md) | [English](README.en.md)
 
-Android/iOS source for NTTE with **Uncharted Frontier (NTUF) 1.0.3.3**, Undergrowth, Details+ and Simplified Chinese support. Current version **2.1.12**, internal build **118**.
+Android/iOS source for NTTE with **Uncharted Frontier (NTUF) 1.0.3.3**, Undergrowth, Details+ and Simplified Chinese support. Current version **2.1.13**, internal build **119**.
 
-The maintainer publishes mobile packages in the [existing MEGA folder](https://mega.nz/folder/PfIDSaSZ#ZcRokP34or9J0JofsIgrEA). Check each download against the SHA-256 values in the [2.1.12 notes](docs/RELEASE-2.1.12.md) before re-signing the IPA. GitHub hosts the text source and release notes.
+See the [2.1.13 release notes](docs/RELEASE-2.1.13.md) for package checksums. Verify the IPA before re-signing it. GitHub hosts text source and release notes.
 
 ## What changed
+
+- Android and iOS start in landscape. iOS keeps the existing rotation handling for system alerts.
+- Breaking the Big Fish skull in 1-3 drops exactly one Bone, regardless of prior donations. Summoning Big Fish does not give an extra Bone.
+- With Volume Controls enabled during Android touch gameplay, **Volume Up swaps weapons** and **Volume Down uses the active ability**. Holding a key no longer repeats a toggle. Pausing or switching the option off restores system volume control.
+- Reduced touch polling, controller remapping and collision checks for aim assist and the skull.
+
+## Previous fixes in 2.1.12
 
 The Crown of Storms now has a transparent background in the Custom mode crown picker. The crown, lightning and base keep their original colors, size and position. The locked silhouette is unchanged.
 
@@ -26,5 +33,5 @@ See [building](docs/BUILDING.en.md), [source policy](docs/SOURCE_ONLY.md) and
 [source restoration](frontier20/SOURCE_REPRODUCTION.md).
 
 [License](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md) are retained.
-This is an unofficial port. Previous releases include [2.1.11](docs/RELEASE-2.1.11.md) · [2.1.10](docs/RELEASE-2.1.10.md), [2.1.9](docs/RELEASE-2.1.9.md), [2.1.7](docs/RELEASE-2.1.7.md), [2.0.2](docs/RELEASE-2.0.2.md),
+This is an unofficial port. Previous releases include [2.1.12](docs/RELEASE-2.1.12.md) · [2.1.11](docs/RELEASE-2.1.11.md) · [2.1.10](docs/RELEASE-2.1.10.md), [2.1.9](docs/RELEASE-2.1.9.md), [2.1.7](docs/RELEASE-2.1.7.md), [2.0.2](docs/RELEASE-2.0.2.md),
 [2.0.0](docs/RELEASE-2.0.0.md).

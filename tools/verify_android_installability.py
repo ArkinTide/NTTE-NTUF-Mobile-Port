@@ -13,8 +13,8 @@ import subprocess
 from zipfile import ZIP_STORED, ZipFile
 
 PACKAGE = "com.arkintide.nuclearthronentte"
-VERSION_NAME = "2.1.12"
-VERSION_CODE = 3000118
+VERSION_NAME = "2.1.13"
+VERSION_CODE = 3000119
 MIN_SDK = 21
 TARGET_SDK = 36
 CERTIFICATE_SHA256 = "bbf4736b3ccdbc822ffd46d148780a05fec6a20a19d00f67afc3808f596bbe81"
@@ -127,6 +127,27 @@ def verify(apk_path, build_tools, java=None):
     if "android:screenOrientation(0x0101001e)=(type 0x10)0x6" not in manifest:
         raise ValueError("The Android game activity must remain landscape")
 
+    app_meta = manifest.split('E: application', 1)[1].split('E: activity', 1)[0]
+    for name, expected in [('YYNumExtensionClasses', '(type 0x10)0x1'),
+                           ('YYExtensionClass0', '"YYExtra"')]:
+        entries = [row for row in app_meta.split('E: meta-data') if '="' + name + '"' in row]
+        if len(entries) != 1 or 'android:value(0x01010024)=' + expected not in entries[0]:
+            raise ValueError(f'Invalid Android application extension metadata: {name}')
+    with ZipFile(apk_path) as archive:
+        vm = archive.read('assets/game.droid')
+        dex = archive.read('classes2.dex')
+        prefs = archive.read('assets/options.ini')
+        if b'YYExtensionClass0=YYExtra' not in prefs or b'YYNumExtensionClasses=1' not in prefs:
+            raise ValueError('YYExtra missing from Android preferences')
+        for label in (b'SetVolumeControl', b'volumeButtonPressed', b'volumeButtonReleased'):
+            if label not in vm or label not in dex:
+                raise ValueError(f'Volume key event bridge incomplete: {label}')
+        if any(s not in dex for s in (('L' + PACKAGE.replace('.', '/') + '/YYExtra;').encode(),
+                                      b'onKeyDown', b'onKeyUp', b'CreateAsynEventWithDSMap')):
+            raise ValueError('Android volume key handlers missing')
+        if b'os_set_orientation_lock' not in vm:
+            raise ValueError('Startup orientation call missing')
+
     stored_entries = 0
     native_hashes = {}
     with ZipFile(apk_path) as archive, apk_path.open("rb") as source:
@@ -164,6 +185,7 @@ def verify(apk_path, build_tools, java=None):
         "zip_integrity_verified": True,
         "zip_alignment_verified": True,
         "stored_entries_checked": stored_entries,
+        "volume_bridge_sha256": hashlib.sha256(dex).hexdigest(),
         "gameplay_orientation": "landscape",
         "native_libraries_16kb_aligned": True,
         "native_library_sha256": native_hashes,

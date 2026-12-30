@@ -390,30 +390,28 @@ if (KeyCont.aimassist[index] && scr_weapon_get_type(wep) != Ammo.None && !scr_we
 			
 			var _distance_max = infinity
 			
-			with (hitme) {
-				if (place_meeting(x, y, other) && scrNTTEAimTargetAllowed(id,other.team)) {
-					if (object_index == Nothing
-						|| object_index == Nothing2
-						|| object_index == VenuzCouch
-						|| object_index == IceFlower
-					) {
-						continue
-					}
-					
-					if (collision_line(other.x, other.y, x, y, Wall, true, false) != noone) continue
-					
-					var _distance = point_distance(x, y, other.x, other.y)
-					
-					// make it so that props are less likely to be targeted
-					if (instance_is(self, prop)) {
-						_distance = 64 + _distance * 4
-					}
-					
-					if _distance < _distance_max {
-						_distance_max = _distance
-						_aim_target = id
-					}
-				}
+			// Query the rotated aim mask once instead of testing every object on the map.
+			var _hits = global.ntte_aim_candidates, _tie = false
+			var _count = scrNTTEAimCandidates119(_hits)
+			for (var _i = 0; _i < _count; ++_i) with (_hits[| _i]) {
+				if (!scrNTTEAimTargetAllowed(id,other.team) || object_index == Nothing
+					|| object_index == Nothing2 || object_index == VenuzCouch || object_index == IceFlower) continue
+				var _distance = point_distance(x, y, other.x, other.y)
+				if (instance_is(self, prop)) _distance = 64 + _distance * 4
+				if (_distance > _distance_max || collision_line(other.x, other.y, x, y, Wall, true, false) != noone) continue
+				if (_distance < _distance_max) {
+					_distance_max = _distance
+					_aim_target = id
+					_tie = false
+				} else _tie = true
+			}
+			// Preserve the original with-order when two candidates have equal priority.
+			if (_tie) with (hitme) {
+				if (ds_list_find_index(_hits,id)<0 || !scrNTTEAimTargetAllowed(id,other.team)
+					|| object_index==Nothing || object_index==Nothing2 || object_index==VenuzCouch || object_index==IceFlower) continue
+				var _dist=point_distance(x,y,other.x,other.y)
+				if (instance_is(self,prop)) _dist=64+_dist*4
+				if (_dist==_distance_max && collision_line(other.x,other.y,x,y,Wall,true,false)==noone) {_aim_target=id;break;}
 			}
 		}
 		

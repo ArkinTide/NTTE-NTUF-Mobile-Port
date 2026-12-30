@@ -46,6 +46,9 @@ def apply(native, plist, options, game):
         raise ValueError("The iOS runner has an unreviewed executable hash.")
 
     plist.pop("UIInterfaceOrientations", None)
+    # Prefer landscape on launch. Keep the delegate and system alert masks compatible.
+    for key in ("UIInterfaceOrientation", "UIInterfaceOrientation~ipad"):
+        plist[key] = "UIInterfaceOrientationLandscapeRight"
     for key in ("UISupportedInterfaceOrientations", "UISupportedInterfaceOrientations~ipad"):
         plist[key] = ORIENTATIONS.copy()
     patched = native[:offset] + RETURN_ALL_BRANCH + native[offset + 4:]

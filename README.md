@@ -2,11 +2,18 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-NTTE 与 **Uncharted Frontier（NTUF）1.0.3.3** 的 Android／iOS 移植源码，保留 Undergrowth、Details+ 和简体中文。当前版本 **2.1.12**，内部构建 **118**。
+NTTE 与 **Uncharted Frontier（NTUF）1.0.3.3** 的 Android／iOS 移植源码，保留 Undergrowth、Details+ 和简体中文。当前版本 **2.1.13**，内部构建 **119**。
 
-维护者通过 [MEGA 下载文件夹](https://mega.nz/folder/PfIDSaSZ#ZcRokP34or9J0JofsIgrEA) 分发安装包。请按 [2.1.12 说明](docs/RELEASE-2.1.12.md) 核对 SHA-256，iOS 用户核对后需自行重新签名。GitHub 提供文本源码和版本说明。
+安装包的 SHA-256 见 [2.1.13 发布说明](docs/RELEASE-2.1.13.md)。iOS 用户请先校验再重新签名。GitHub 提供文本源码和版本说明。
 
 ## 本次修复
+
+- Android 和 iOS 启动时默认横屏。iOS 保留系统弹窗的方向兼容处理。
+- 1-3 的大鱼头骨被击碎后固定掉落一块骨头，无论此前献祭了几块。成功召唤大鱼时不会额外掉落。
+- Android 触屏游玩时，开启「音量键控制」后，音量上键切换武器，音量下键使用技能。长按不会因系统重复按键而连续切换。暂停或关闭选项后，音量键交还系统。
+- 减少无触摸时的坐标计算、手柄映射重建，以及辅助瞄准和头骨附近的重复碰撞检查。
+
+## 2.1.12 的修复
 
 自定义模式的王冠选择界面已去掉风暴王冠的紫色方框。王冠、闪电和底座保留原来的颜色、大小和位置，锁定时仍显示灰色剪影。
 
@@ -25,4 +32,4 @@ NTTE 与 **Uncharted Frontier（NTUF）1.0.3.3** 的 Android／iOS 移植源码�
 [参考源码恢复](frontier20/SOURCE_REPRODUCTION.md)。
 
 保留[许可证](LICENSE)和[第三方鸣谢](THIRD_PARTY_NOTICES.md)。本项目是非官方移植。
-历史版本 [2.1.11](docs/RELEASE-2.1.11.md) · [2.1.10](docs/RELEASE-2.1.10.md)、[2.1.9](docs/RELEASE-2.1.9.md)、[2.1.7](docs/RELEASE-2.1.7.md)、[2.0.2](docs/RELEASE-2.0.2.md)、[2.0.0](docs/RELEASE-2.0.0.md)。
+历史版本 [2.1.12](docs/RELEASE-2.1.12.md) · [2.1.11](docs/RELEASE-2.1.11.md) · [2.1.10](docs/RELEASE-2.1.10.md)、[2.1.9](docs/RELEASE-2.1.9.md)、[2.1.7](docs/RELEASE-2.1.7.md)、[2.0.2](docs/RELEASE-2.0.2.md)、[2.0.0](docs/RELEASE-2.0.0.md)。
