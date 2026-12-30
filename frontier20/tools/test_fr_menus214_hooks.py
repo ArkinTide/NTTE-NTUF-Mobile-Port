@@ -33,6 +33,17 @@ class Menus214HooksTests(unittest.TestCase):
         self.assertNotIn('16 * round', result)
         self.assertEqual(result, hooks.transform_surgery(result))
 
+    def test_cold_reboot_uses_a_static_button_and_fixed_art(self):
+        original = '\n'.join([hooks.CONTROLLER_OLD, hooks.CLICK_OLD, hooks.ROBOT_FACTORY,
+                              'fr_bluescreenbutton = true;', hooks.ROBOT_DYNAMIC])
+        changed = hooks.transform_cyberspace(original)
+        self.assertNotIn(hooks.ROBOT_FACTORY, changed)
+        for item in (hooks.ROBOT_DIRECT, hooks.ROBOT_FIELDS, hooks.ROBOT_SPRITE):
+            self.assertEqual(1, changed.count(item))
+        self.assertEqual(changed, hooks.transform_cyberspace(changed))
+        with self.assertRaises(RuntimeError):
+            hooks.transform_cyberspace(original.replace('fr_bluescreenbutton = true;', ''))
+
     def test_robot_preserves_authored_decision_while_committing_once(self):
         original = hooks.CONTROLLER_OLD + '\n' + hooks.CLICK_OLD + '\nreal_authored_choice();\n}'
         result = hooks.transform_cyberspace(original)

@@ -67,7 +67,15 @@ function scr_window_get_fullscreen() {
 }
 
 function scr_display_get_aspect_ratio() {
-	return scr_display_get_width() / scr_display_get_height()
+	var _width = scr_display_get_width(), _height = scr_display_get_height()
+	if (os_type == os_ios) return scr_display_landscape_aspect_ratio(_width, _height)
+	return _width / _height
+}
+
+function scr_display_landscape_aspect_ratio(_width, _height) {
+	var _short_side = min(_width, _height)
+	if (_short_side <= 0) return game_screen_width / game_screen_height
+	return max(_width, _height) / _short_side
 }
 
 function scr_display_get_width() {

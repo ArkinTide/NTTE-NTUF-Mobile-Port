@@ -219,6 +219,7 @@ function scrGamepadAnykey() {
 
 function scrHandleInputsGeneral(_index) {
     scrFRGamepadAvailability204(_index); // FRONTIER CONTROLLER 204 CONNECTION
+    if(os_type==os_android && _index==global.index) scrNTTEVolumeSync();
 // BEGIN NTTE LAIR BATTLE EXIT READONLY MENU SAMPLE general.enter
 if(os_type==os_windows && scrNTTEFullSmokeEnabled() && instance_exists(NTTEFullLairBattleExitNaturalTest))
     scrNTTEFullLairBattleExitMenuSample("general.enter",_index);
@@ -1115,3 +1116,33 @@ function scrNTTEFullGamepadAutoAimNativeTests() {
         +string(_touch_cases)+" actual touch events,CrystalTB/wall/friendly/dead/once-only UI; physical pads untested @"+string(30/timescale));
 }
 
+
+// Call from the AimAssist instance after its rotation and scale are set.
+function scrNTTEAimCandidates119(_hits) {
+    ds_list_clear(_hits);
+    return instance_place_list(x,y,hitme,_hits,false);
+}
+function scrNTTEAimCandidates119Tests() {
+    var _before=scrNTTEFullInstances(all),_seed=random_get_seed(),_hits=global.ntte_aim_candidates,
+        _origin=84000,_start,_legacy=0,_native=0,_count=0;
+    try {
+        var _tracer=instance_create(_origin,_origin,AimAssist);
+        for(var _i=0;_i<180;++_i) instance_create(_origin+(_i mod 18-9)*32,_origin+(floor(_i/18)-5)*32,Bandit);
+        with(_tracer) {
+            image_xscale=view_width;image_yscale=5;
+            for(var _a=0;_a<360;_a+=15) {
+                image_angle=_a;
+                var _n=scrNTTEAimCandidates119(_hits),_expected=0;
+                with(hitme) if(place_meeting(x,y,other)) {
+                    assert(ds_list_find_index(_hits,id)>=0,"Native aim query missed target");++_expected;
+                }
+                assert(_expected==_n,"Native aim query added target");_count+=_n;
+            }
+            _start=get_timer();repeat(200) with(hitme) if(place_meeting(x,y,other)) { _legacy+=1; }
+            var _old=get_timer()-_start;_start=get_timer();repeat(200) _native+=scrNTTEAimCandidates119(_hits);
+            var _new=get_timer()-_start;
+            assert(_count>0 && _legacy==_native,"Aim candidate benchmark mismatched");
+            scrNTTESmokeLog("AIM119 angles=24 hits="+string(_count)+" legacy_us="+string(_old)+" native_us="+string(_new));
+        }
+    } finally {ds_list_clear(_hits);scrNTTEFullMergedRuntimeTestCleanup(_before);random_set_seed(_seed);}
+}

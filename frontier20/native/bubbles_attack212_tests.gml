@@ -101,8 +101,8 @@ function scrFRBubblesAttack212TestsBeforeInput() {
             ready:scrFRReadyTick(),paused:UberCont.paused,visible:_p.visible,
             held_spec:KeyCont.hold_spec[_slot],held_fire:KeyCont.hold_fire[_slot],
             mode:KeyCont.activeforever[_slot],rate:_state.rate}));
-        assert(_p.bubbles_bubbleCharge<_state.charge && _p.ammo[Ammo.Bullets]<200,
-            "Real held controller attack did not fire both the weapon and source bubbles");
+        assert(_p.bubbles_bubbleCharge<_state.charge && _p.ammo[Ammo.Bullets]==200,
+            "Real held controller skill did not suppress the weapon while firing source bubbles");
         _state.idle_charge=_p.bubbles_bubbleCharge;
     }
     if(_t==25) {
@@ -137,8 +137,8 @@ function scrFRBubblesAttack212TestsBeforeInput() {
         if(_t==70) _state.idle_charge=_p.bubbles_bubbleCharge;
         if(_t==72) {
             assert(_p.bubbles_bubbleCharge<_state.charge
-                && _p.bubbles_bubbleCharge>=_state.idle_charge && _p.ammo[Ammo.Bullets]<_state.ammo,
-                "Real JoystickAttack/Bubbles touch mode failed simultaneous weapon/bubble fire or release");
+                && _p.bubbles_bubbleCharge>=_state.idle_charge && _p.ammo[Ammo.Bullets]==_state.ammo,
+                "Real JoystickAttack/Bubbles touch mode failed weapon-suppressed bubble fire or release");
             _state.ammo=_p.ammo[Ammo.Bullets];
         }
         if(_t==84) {
@@ -185,13 +185,13 @@ function scrFRBubblesAttack212TestsAfterInput() {
         assert(KeyCont.hold_spec[_slot] && KeyCont.hold_fire[_slot]
             && KeyCont.press_spec[_slot]==KeyCont.press_fire[_slot]
             && KeyCont.release_spec[_slot]==KeyCont.release_fire[_slot]
-            && !scrFRBubblesWeaponBlocked205(_state.player),
-            "Actual input producers did not preserve weapon input while adding Bubbles ability");
+            && scrFRBubblesWeaponBlocked205(_state.player),
+            "Actual input producers did not suppress weapon input while adding Bubbles ability");
     if(_t==21 || _t==24 || _t==70 || _t==71)
         assert(!KeyCont.hold_spec[_slot],"Released real attack retained a latched bubble spray");
     if(_t==26 || _t==74)
         assert(!KeyCont.activeforever[_slot] && KeyCont.hold_fire[_slot]
-            && !scrFRBubblesWeaponBlocked205(_state.player),"Disabled ability mode retained weapon suppression");
+            && !scrFRBubblesWeaponBlocked205(_state.player),"Disabled ability mode restored weapon input");
     if(_t==36 || _t==86)
         assert(!KeyCont.activeforever[_slot] && KeyCont.hold_spec[_slot],
             "Disabled preference did not retain the source hold-to-spray path");
@@ -203,7 +203,7 @@ function scrFRBubblesAttack212TestsStep(_driver) {
     if(_state.tick<95) return false;
     array_push(_state.rows,{rate:_state.rate,actual_general:true,controller_named_buttons:true,
         touch_joystick_and_ability:true,idle_no_spray:true,release_stops:true,
-        weapon_simultaneous:true,mode_off_fires:true,preference_off_original_controls:true});
+        weapon_suppressed:true,mode_off_fires:true,preference_off_original_controls:true});
     scrNTTESmokeLog("NTUF BUBBLES212 "+json_stringify(_state.rows[array_length(_state.rows)-1]));
     _state.active=false;
     if(++_state.round<2) {scrFRBubblesAttack212TestsRound(_state);return false;}

@@ -166,3 +166,7 @@ The `regen` command above extracts original-game assets only. It cannot restore 
 
 Original NTTE: <https://github.com/Yokinman/NTTE>; Undergrowth: <https://attfooy.itch.io/undergrowth>; Details+: <https://wigglercola.itch.io/detailsplus>.
 Keep restored assets out of the tracked source tree. Run `python tools/audit_source_only.py --index` before committing.
+
+## Android volume keys (2.1.13 and later)
+
+Include the project YYExtra extension in every APK. Prefer the generated GameMaker Java sources and manifest. For the retained licensed runner, `build_bridge` in `tools/android_input_bridge.py` compiles the project Java classes and checks key presses, repeats, chords and releases before D8 emits the extension DEX. Do not package the host test stubs. Only for the compatible UTF-16 binary manifest without extensions, apply `register_extension` and match its registration in Android options.ini. Run `tools/verify_android_installability.py` after signing to check the package identity, extension and native alignment.

@@ -14,23 +14,31 @@ function scrNTTEFullCoastBossBecomeSmoke() {
     assert(!instance_exists(_arrow) && _skull.part==_parts+2 && _skull.hp==200 && _skull.speed==0,"Heavy real BoneArrow failed source two-part feeding/heal/consumption/knockback immunity")
     // Use an unfinished skull: a complete skull transforms before its death
     // check by design, even when its HP was depleted in the same frame.
-    _skull.part=1
-    var _before_bones=instance_number(WepPickup),_expected=_skull.part
-    _skull.hp=0; with (_skull) scrNTTEFullCoastBossBecomeStep()
-    assert(instance_number(WepPickup)==_before_bones+_expected,"Broken skull failed source one recoverable bone per donated part")
-    assert(!instance_exists(_prompt),"Skull death/transformation left orphan donation prompt")
     GameCont.loops=0; GameCont.ntte_visits_coast=0
+    var _before_bones=instance_number(WepPickup)
+    for(var _part=0;_part<=2;++_part) {
+        if (_part>0) _skull=instance_create(76016+64*_part,76016,NTTEFullCoastBossBecome)
+        _skull.part=_part; _prompt=_skull.prompt
+        var _sx=_skull.x,_sy=_skull.y
+        scrNTTEFullCoastBossBecomeHurt(_skull,_skull.hp,0,0,noone)
+        with (_skull) scrNTTEFullCoastBossBecomeStep()
+        var _drop=instance_nearest(_sx,_sy,WepPickup)
+        assert(instance_number(WepPickup)==_before_bones+_part+1 && _drop.x==_sx && _drop.y==_sy
+            && scrNTTEFullWeaponRaw(_drop.wep)==wep_ntte_bone,"Breaking a skull must drop exactly one Bone")
+        assert(!instance_exists(_prompt),"Skull death left orphan donation prompt")
+    }
     var _complete=instance_create(76516,76516,NTTEFullCoastBossBecome),_complete_prompt=_complete.prompt,_bosses=instance_number(NTTEFullCoastBoss)
     _complete.image_xscale=-1; _complete.part=sprite_get_number(_complete.spr_idle)-1
     var _x=_complete.x+8,_y=_complete.y-6
     with (_complete) scrNTTEFullCoastBossBecomeStep()
     assert(!instance_exists(_complete) && !instance_exists(_complete_prompt) && instance_number(NTTEFullCoastBoss)==_bosses+1,"Complete source skeleton did not transform once into actual boss/clean prompt")
+    assert(instance_number(WepPickup)==_before_bones+3,"Successful transformation dropped a Bone")
     var _boss=instance_nearest(_x,_y,NTTEFullCoastBoss)
     assert(_boss.x==_x && _boss.y==_y && _boss.right==-1,"Skull-to-boss source8px/6px location/facing changed")
     var _all=scrNTTEFullInstances(all)
     for(var _i=0;_i<array_length(_all);++_i) if (array_get_index(_before,_all[_i])<0) instance_destroy(_all[_i],false)
     GameCont.loops=_loops; GameCont.ntte_visits_coast=_visits
-    scrNTTESmokeLog("FULL WORLD COAST SKULL SOURCE100*(1+LOOPS)HP/VISITS+LOOPS PARTS/SKELETON PROMPT/HEAVY ARROW FEED+CONSUMPTION/ACTUAL DEATH BONE REFUND/REAL BOSS TRANSFORMATION+OFFSET+CLEANUP OK")
+    scrNTTESmokeLog("FULL WORLD COAST SKULL SOURCE100*(1+LOOPS)HP/VISITS+LOOPS PARTS/SKELETON PROMPT/HEAVY ARROW FEED+CONSUMPTION/ONE BONE AT 0/1/2 PARTS/REAL BOSS TRANSFORMATION+OFFSET+CLEANUP OK")
 }
 function scrNTTEFullCoastBossSmoke() {
     var _before=scrNTTEFullInstances(all),_loops=GameCont.loops,_p=instance_find(Player,0),_px=_p.x,_py=_p.y

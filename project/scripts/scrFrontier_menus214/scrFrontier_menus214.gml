@@ -67,6 +67,12 @@ function scrFRSurgery214Draw(_x,_y,_name,_description) {
     return _layout;
 }
 
+// These are GUI assets. Area-specific sprite remapping and saved handles
+// must never determine the texture or the bounds of a reboot choice.
+function scrFRBluescreenChoiceSprite117(_yes) {
+    return _yes?sprFR_sprBluescreenButtonYes_2c422d4d9370:sprFR_sprBluescreenButtonNo_929c90574849;
+}
+
 // The authored blue-screen timer creates its choices once. A live choice
 // screen must recover an individually retired child without repeating the
 // timer, sounds, acceptance, or denial. Never revive a committed decision.
@@ -79,6 +85,7 @@ function scrFRBluescreen214EnsureChoices() {
         // A live admission owns its choices until one is committed. Keep
         // an existing but hidden child available after the room changes.
         visible=true;
+        sprite_index=scrFRBluescreenChoiceSprite117(yesButton);
         if(yesButton) _yes=true;else _no=true;
     }
     var _vars=global.fr_module_vars[$ "area:cyberspace"];
@@ -139,19 +146,20 @@ function scrFRPreference214Layout(_x,_y,_name,_option,_scale=1) {
     var _label=string_delete(_name,1,_split+1),
         _prefix="@(sprMapIcon,0,0,-10) ",
         _native_w=sprite_get_bbox_right(sprMapIcon)-sprite_get_bbox_left(sprMapIcon),
-        _native_h=sprite_get_bbox_bottom(sprMapIcon)-sprite_get_bbox_top(sprMapIcon),
         _height=render_parse_text(_prefix+_label).height,
         _icon_w=sprite_get_bbox_right(_icon)-sprite_get_bbox_left(_icon),
         _icon_h=sprite_get_bbox_bottom(_icon)-sprite_get_bbox_top(_icon),
         _cx=_x+(_native_w-8)+1-sprite_get_xoffset(sprMapIcon)
             +sprite_get_bbox_left(sprMapIcon)+_native_w/2,
-        _cy=_y-_height/2-10+(_native_h-8)+font_get_height_diff()+1
-            -sprite_get_yoffset(sprMapIcon)+sprite_get_bbox_top(sprMapIcon)+_native_h/2,
         _text_x=_x+render_parse_text(_prefix).width,_value_x=_x+_option.width/2+60,
         _max_width=max(1,_value_x-8-_text_x),_label_info=render_parse_text(_label),
-        _text_scale=min(_scale,_max_width/max(1,_label_info.width));
+        _text_scale=min(_scale,_max_width/max(1,_label_info.width)),
+        // The inline map icon sets the full line height. Align the visible
+        // portrait to the label itself, which can be shorter than that line.
+        _top=_y-_height/2+(_label_info.height-_label_info.height*_text_scale)/2,
+        _cy=_top+(_label_info.height*_text_scale-1)/2;
     return {icon:_icon,label:_label,text_x:_text_x,value_x:_value_x,
-        text_y:_y-_height/2+(_label_info.height-_label_info.height*_text_scale)/2,
+        text_y:_top,
         text_scale:_text_scale,text_width:_label_info.width*_text_scale,
         max_width:_max_width,icon_cx:_cx,icon_cy:_cy,
         icon_x:_cx+sprite_get_xoffset(_icon)-sprite_get_bbox_left(_icon)-_icon_w/2,

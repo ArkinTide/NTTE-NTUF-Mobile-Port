@@ -2,6 +2,8 @@ if (sprite_exists(pausespr)) {
 	sprite_delete(pausespr)
 }
 
+ds_list_destroy(global.ntte_aim_candidates)
+
 discard_custom_sounds()
 
 discard_custom_sprites(false)

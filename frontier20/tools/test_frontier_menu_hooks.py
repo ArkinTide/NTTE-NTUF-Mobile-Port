@@ -34,6 +34,22 @@ class FrontierMenuHooksTests(unittest.TestCase):
             self.assertNotIn('scrAreaGetMapName(_area, _subarea, 0, false, false),',view)
         self.assertEqual(ledger,(ROOT/'staging/identity-ledger.json').read_bytes())
 
+    def test_unlocked_storms_only_removes_the_card(self):
+        from PIL import Image
+        from generate_frontier_menu_art import generate, SOURCE, TEMPLATE, RESOURCE
+        generate(check=True)
+        meta=json.loads((TEMPLATE/(RESOURCE+'.yy')).read_text('utf8'))
+        original=Image.open(SOURCE).convert('RGBA')
+        frame=meta['frames'][0]['name']
+        icon=Image.open(TEMPLATE/(frame+'.png')).convert('RGBA')
+        self.assertEqual(icon.getchannel('A').histogram()[255],466)
+        for x in range(32):
+            for y in range(32):
+                pixel=original.getpixel((x-4,y)) if 4<=x<28 else (0,0,0,0)
+                if pixel[:3] in ((62,44,80),(42,29,55)):
+                    pixel=(0,0,0,0)
+                self.assertEqual(icon.getpixel((x,y)),pixel,(x,y))
+
     def test_locked_storms_has_real_second_frame_and_native_loadout_origin(self):
         resource=ROOT/'native/menu-assets/sprFRStormsLoadout'
         data=json.loads((resource/'sprFRStormsLoadout.yy').read_text('utf8'))

@@ -17,9 +17,12 @@ function scrFRBubblesToggle205(_index) {
 }
 
 function scrFRBubblesWeaponBlocked205(_player) {
-    // Keep the established firing boundary/API without suppressing or
-    // invoking the weapon a second time. PlayerFiring remains its sole owner.
-    return false; // FRONTIER BUBBLES212 SIMULTANEOUS WEAPON
+    // The preference maps the attack input to Bubbles' skill. Keep the
+    // ordinary weapon silent while that mode is active. Preference-off keeps
+    // the original independent weapon and ability controls.
+    return instance_exists(_player)
+        && variable_instance_exists(_player,"fr_bubbles_attack_mode205")
+        && _player.fr_bubbles_attack_mode205;
 }
 
 function scrFRBubblesAttackInput205(_index) {

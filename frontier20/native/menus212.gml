@@ -41,10 +41,11 @@ function scrFRBluescreen212ButtonStep() {
     }
     // Draw and touch share a GUI anchor. Only the existing desktop button
     // path needs world coordinates when a checkpoint rebuilds the camera.
-    var _left=_x-sprite_get_xoffset(sprite_index)*_sx,
-        _top=_y-sprite_get_yoffset(sprite_index)*_sy,
-        _width=sprite_get_width(sprite_index)*_sx,
-        _height=sprite_get_height(sprite_index)*_sy;
+    var _sprite=scrFRBluescreenChoiceSprite117(yesButton),
+        _left=_x-sprite_get_xoffset(_sprite)*_sx,
+        _top=_y-sprite_get_yoffset(_sprite)*_sy,
+        _width=sprite_get_width(_sprite)*_sx,
+        _height=sprite_get_height(_sprite)*_sy;
     if(_touch) {
         clickIndex=scrFRMenuTouchCheck(_left,_top,_width,_height,0,0,undefined,true);
         hoverIndex=scrFRMenuTouchCheck(_left,_top,_width,_height,2,0,undefined,true);
@@ -94,7 +95,8 @@ function scrFRBluescreen212DrawGui() {
             for(var _bi=0;_bi<array_length(_buttons);++_bi) with(_buttons[_bi]) {
                 if(creator!=_owner || done || !visible || _owner.drawConnect) continue;
                 var _choice=scrFRBluescreenChoiceGui218(_layout,yesButton);
-                draw_sprite_ext(sprite_index,image_index,_choice.x,_choice.y,_sx,_sy,0,c_white,1);
+                draw_sprite_ext(scrFRBluescreenChoiceSprite117(yesButton),image_index,
+                    _choice.x,_choice.y,_sx,_sy,0,c_white,1);
                 fr_blue212_gui_draws=(self[$ "fr_blue212_gui_draws"]??0)+1;
                 if(os_type==os_windows && scrNTTEFullSmokeEnabled() && instance_exists(FRIntegrationTest))
                     scrFRBluescreenUITestsObserve("draw");

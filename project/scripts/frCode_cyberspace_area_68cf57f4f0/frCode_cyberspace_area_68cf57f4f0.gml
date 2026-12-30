@@ -2316,15 +2316,21 @@ scrFRDrawSprite(global.fr_module_vars[$ "area:cyberspace"].sprBluescreenBackgrou
 
 // Original Areas/cyberspace.area.gml:1185
 function fr_Areas_cyberspace_area_gml_BluescreenButton_create(_frl__x=undefined, _frl__y=undefined, _frl__creator=undefined, _frl__spr=undefined, _frl__yes=undefined) {
-{ var __fr_with1 = scrFRWithValues(frMacro_Areas_cyberspace_area_gml_call(frMacro_Areas_cyberspace_area_gml_scr.create_button, _frl__x, _frl__y, mskNone, fr_Areas_cyberspace_area_gml_BluescreenButton_click, fr_Areas_cyberspace_area_gml_BluescreenButton_hover)), __fr_break3=false;
+{ var __fr_with1 = scrFRWithValues(fr_dependencies_libMenu_mod_gml_libButton_create(_frl__x, _frl__y)), __fr_break3=false;
 for (var __fr_index2=0; __fr_index2<array_length(__fr_with1); ++__fr_index2) {
 if(scrFRScopeExists(__fr_with1[__fr_index2])) with (__fr_with1[__fr_index2]) {
 {
+// Reboot is a gameplay prompt. A cold Continue may run before the menu
+// factory and libGeneral's libButton registry are available. The static
+// constructor also covers a later repair of either missing choice.
+name = "fr_robotRebootChoice";
 fr_bluescreenbutton = true;
+visible = true;
+on_draw = fr_dependencies_libMenu_mod_gml_libButton_draw;
 on_step = scrFRBluescreen212ButtonStep; // FRONTIER212 MATCH SCALED RAW TOUCH
 ;
-sprite_index = scrFRAreaSourceSprite(_frl__spr);
-mask_index = global.fr_module_vars[$ "area:cyberspace"].mskBluescreenButton;
+sprite_index = scrFRBluescreenChoiceSprite117(_frl__yes);
+mask_index = sprFR_mskBluescreenButton_09df0919d91e;
 ;
 image_index = 0;
 ;

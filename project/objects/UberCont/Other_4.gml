@@ -1,12 +1,9 @@
 /// @description Volume controls, event dates, options
 if !instance_exists(Player) {
     UberCont.hardmode = false
-    SetVolumeControl(false)
     scrLoadoutMenuInit()
 }
-else if os_type == os_android {
-    SetVolumeControl(opt_volumecontrol)
-}
+scrNTTEVolumeSync(true)
 
 // Updates are scheduled once at the idle main menu by UberCont.Step.
 

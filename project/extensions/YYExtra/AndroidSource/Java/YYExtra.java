@@ -56,66 +56,43 @@ public class YYExtra extends ExtensionBase {
 	private static final int EVENT_OTHER_SOCIAL = 70;
 	private static final int FILE_SELECT_CODE = 42;
 	public static String unzipFirstEntry = "";
-	public double volumeControl = 0.0;
-	Context ctx;
+	private volatile boolean volumeEnabled;
+    private int heldVolumeKeys;
+    Context ctx;
 
-	public void onStart() {
-		ctx = RunnerActivity.CurrentActivity.getBaseContext();
-	}
-	
-	public double SetVolumeControl( double val ) {
-		Log.i("yoyo", "Set volume control to " + val);
-		return volumeControl = val;
-	}
-	
-	public boolean onKeyDown( int keyCode, KeyEvent event ) {
-		if (volumeControl < 1.0)
-			return false;
-		
-		String type = "";
+    public void onStart() {
+        ctx = RunnerActivity.CurrentActivity.getBaseContext();
+    }
 
-		if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
-			type = "up";
-		} else if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
-			type = "down";
-		}
-		else return false;
-		
-		int dsMapIndex = RunnerJNILib.jCreateDsMap(null, null, null);
-		
-		RunnerJNILib.DsMapAddString( dsMapIndex, "type", "volumeButtonPressed" );
-		RunnerJNILib.DsMapAddString( dsMapIndex, "volume", type );
+    public synchronized double SetVolumeControl(double val) {
+        volumeEnabled = val >= 1.0;
+        if (!volumeEnabled) heldVolumeKeys = 0;
+        return val;
+    }
 
-		RunnerJNILib.CreateAsynEventWithDSMap(dsMapIndex, EVENT_OTHER_SOCIAL);
+    @Override public boolean onKeyDown(int keyCode, KeyEvent event) {
+        return volumeEvent(keyCode, true, event.getRepeatCount());
+    }
 
-		return true;
-	}
-	
-	public boolean onKeyUp( int keyCode, KeyEvent event ) {
-		if (volumeControl < 1.0)
-			return false;
-		
-		String type = "";
+    @Override public boolean onKeyUp(int keyCode, KeyEvent event) {
+        return volumeEvent(keyCode, false, 0);
+    }
 
-		if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
-			type = "up";
-		}
-		else if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
-			type = "down";
-		}
-		else return false;
-		
-		int dsMapIndex = RunnerJNILib.jCreateDsMap(null, null, null);
-		
-		RunnerJNILib.DsMapAddString( dsMapIndex, "type", "volumeButtonReleased" );
-		RunnerJNILib.DsMapAddString( dsMapIndex, "volume", type );
+    private synchronized boolean volumeEvent(int code, boolean pressed, int repeats) {
+        if (!volumeEnabled) return false;
+        int bit = code == KeyEvent.KEYCODE_VOLUME_UP ? 1 : code == KeyEvent.KEYCODE_VOLUME_DOWN ? 2 : 0;
+        if (bit == 0) return false;
+        // The game maintains hold state. OS key repeats must not queue another toggle.
+        if (repeats != 0 || pressed == ((heldVolumeKeys & bit) != 0)) return true;
+        if (pressed) heldVolumeKeys |= bit; else heldVolumeKeys &= ~bit;
+        int map = RunnerJNILib.jCreateDsMap(null, null, null);
+        RunnerJNILib.DsMapAddString(map, "type", pressed ? "volumeButtonPressed" : "volumeButtonReleased");
+        RunnerJNILib.DsMapAddString(map, "volume", bit == 1 ? "up" : "down");
+        RunnerJNILib.CreateAsynEventWithDSMap(map, EVENT_OTHER_SOCIAL);
+        return true;
+    }
 
-		RunnerJNILib.CreateAsynEventWithDSMap(dsMapIndex, EVENT_OTHER_SOCIAL);
-
-		return true;
-	}
-
-	public double IsKitKat() {
+    public double IsKitKat() {
 		if (android.os.Build.VERSION.SDK_INT >= 19)
 			return 1.0;
 		

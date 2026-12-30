@@ -199,6 +199,13 @@ function scrFRMenus214Tests() {
                     _prefix=render_parse_text("@(sprMapIcon,0,0,-10) ").width;
                 assert(is_struct(_layout) && abs(_layout.text_x-(100+_prefix))<.001,
                     "Preference214 text column differs from the native character rows");
+                var _cy=_layout.icon_y-sprite_get_yoffset(_layout.icon)
+                    +(sprite_get_bbox_top(_layout.icon)+sprite_get_bbox_bottom(_layout.icon))/2;
+                var _text_center=_layout.text_y+(render_parse_text(_layout.label).height*_layout.text_scale-1)*.5;
+                assert(abs(_cy-_text_center)<.01,"Preference portrait missed the label center");
+                if(_option.key=="cprefs_bubbles")
+                    assert(_layout.label==(_li==0?"一键切换发射泡泡":"ONE-TAP BUBBLE TOGGLE"),
+                        "Bubbles toggle label differs from the selected language");
                 assert(_layout.text_x+_layout.text_width<=_layout.value_x-7.9
                     && _layout.text_scale>0 && _layout.text_scale<=1,
                     "Preference214 label crosses the native ON/OFF value column");
